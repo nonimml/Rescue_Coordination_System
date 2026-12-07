@@ -9,7 +9,6 @@
     <VBox prefWidth="210" spacing="12" styleClass="sidebar">
       <padding><Insets bottom="24" left="16" right="16" top="28" /></padding>
       <Label styleClass="brand" text="WILDCARE" />
-      <Label styleClass="muted" text="Rescue coordination" />
       <Separator />
       <Button fx:id="incidentsNav" maxWidth="Infinity" styleClass="nav-button" text="Incidents" />
       <Button fx:id="teamsNav" maxWidth="Infinity" styleClass="nav-button" text="Rescue teams" />

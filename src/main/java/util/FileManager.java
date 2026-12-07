@@ -3,13 +3,19 @@ import enums.AnimalCondition;
 import enums.IncidentStatus;
 import enums.PriorityLevel;
 import exception.InvalidCSVException;
+import model.Equipment;
+import model.RescueTeam;
+import service.IncidentManager;
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class FileManager {
     private File INCIDENTSFILE = new File("data/incidents.csv");
     private File TEAMSFILE = new File("data/teams.csv");
-    private File REPORTSFILE = new File("data/reports");
+    private File REPORTSFILE = new File("data/reports.csv");
+    private File EQUIPMENTS = new File("data/equipments.csv");
 
     public void loadIncidents()throws InvalidCSVException,IOException {
         Scanner FileReader = new Scanner(INCIDENTSFILE);
@@ -35,7 +41,42 @@ public class FileManager {
 
 
         }
+    }
 
+    //public void writeIncident() throws InvalidCSVException,IOException{}
+
+
+    public void assignedTeam(IncidentManager inc)throws InvalidCSVException, IOException {
+
+        try (FileWriter teamWriter = new FileWriter(TEAMSFILE);
+             FileWriter equipmentWriter = new FileWriter(EQUIPMENTS)) {
+
+            teamWriter.write("teamId,members,categories,rescueSkills,"
+                    + "equipmentIds,location,status,maxCap,currentWorkLoad\n");
+
+            equipmentWriter.write("equipmentId,equipmentName\n");
+
+            List<RescueTeam> teams = inc.getRescueTeams();
+            List<String> savedEquipmentIds = new ArrayList<>();
+
+            for (int i = 0; i < teams.size(); i++) {
+                RescueTeam team = teams.get(i);
+                teamWriter.write(team.toString() + "\n");
+                List<Equipment> equipments = team.getEquipments();
+                for (int j = 0; j < equipments.size(); j++) {
+                    Equipment equipment = equipments.get(j);
+                    if (!savedEquipmentIds.contains(equipment.getEquipmentId())) {
+                        equipmentWriter.write(
+                                equipment.getEquipmentId() + "," +
+                                        equipment.getEquipmentName() + "\n"
+                        );
+                        savedEquipmentIds.add(equipment.getEquipmentId());
+                    }
+                }
+            }
+            teamWriter.close();
+            equipmentWriter.close();
+        }
 
     }
 

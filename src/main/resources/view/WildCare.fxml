@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="800" prefWidth="1280" styleClass="workspace" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="600" prefWidth="1000" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller">
   <left>
     <VBox prefWidth="210" spacing="12" styleClass="sidebar">
       <padding><Insets bottom="24" left="16" right="16" top="28" /></padding>
@@ -35,9 +35,9 @@
           <Label styleClass="section-title" text="Incident queue" />
           <HBox spacing="12"><TextField fx:id="incidentSearch" promptText="Search incidents…" HBox.hgrow="ALWAYS" /><ComboBox fx:id="priorityFilter" prefWidth="170" promptText="All priorities" /><ComboBox fx:id="incidentStatusFilter" prefWidth="170" promptText="All statuses" /></HBox>
           <TableView fx:id="incidentTable" VBox.vgrow="ALWAYS"><columns>
-            <TableColumn fx:id="incidentIdColumn" prefWidth="100" text="ID" /><TableColumn fx:id="animalColumn" prefWidth="205" text="Animal / condition" /><TableColumn fx:id="locationColumn" prefWidth="205" text="Location" /><TableColumn fx:id="priorityColumn" prefWidth="120" text="Priority" /><TableColumn fx:id="incidentStatusColumn" prefWidth="220" text="Status" />
+            <TableColumn fx:id="incidentIdColumn" prefWidth="100" text="ID" /><TableColumn fx:id="animalColumn" prefWidth="205" text="Animal / condition" /><TableColumn fx:id="locationColumn" prefWidth="205" text="Location" /><TableColumn fx:id="priorityColumn" prefWidth="120" text="Priority" /><TableColumn fx:id="incidentStatusColumn" prefWidth="162.0" text="Status" />
           </columns><placeholder><Label styleClass="muted" text="No incidents to display" /></placeholder></TableView>
-          <HBox alignment="CENTER_LEFT"><Label styleClass="muted" text="Select an incident to review its details." /><Region HBox.hgrow="ALWAYS" /><Button fx:id="viewIncidentButton" styleClass="secondary-button" text="View incident" /></HBox>
+          <HBox alignment="CENTER_LEFT"><Region HBox.hgrow="ALWAYS" /><Button fx:id="viewIncidentButton" styleClass="secondary-button" text="View incident" /></HBox>
         </VBox>
       </VBox>
       <VBox fx:id="newIncidentView" managed="false" spacing="20" visible="false">

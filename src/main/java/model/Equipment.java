@@ -22,4 +22,8 @@ public class Equipment {
         this.equipmentId=Id;
     }
 
+    @Override
+    public String toString(){
+        return name;
+    }
 }

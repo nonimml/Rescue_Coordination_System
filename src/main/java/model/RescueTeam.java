@@ -3,6 +3,7 @@ package model;
 import enums.TeamStatus;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class RescueTeam {
     private String teamId;
@@ -69,6 +70,23 @@ public class RescueTeam {
 
     public void setStatus(TeamStatus status) {
         this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        String equipmentData = "";
+        for (int i = 0; i < equipments.size(); i++) {
+            equipmentData += equipments.get(i).toString();
+            if (i < equipments.size() - 1) {
+                equipmentData += ";";
+            }
+        }
+        return teamId + "," +String.join(";", members) + "," +String.join(";", Categories) + "," +String.join(";", rescueSkills) + "," +
+                equipmentData + "," +
+                location + "," +
+                status + "," +
+                maxCap + "," +
+                currentWorkLoad;
     }
 
 

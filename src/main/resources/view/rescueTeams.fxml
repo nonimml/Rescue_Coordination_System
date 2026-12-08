@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="teamsView" prefHeight="625" prefWidth="1150"  styleClass="workspace" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
+<VBox fx:id="teamsView" prefHeight="625" prefWidth="1150" styleClass="workspace" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
     <padding>
         <Insets bottom="24" left="28" right="28" top="24" />
     </padding>
@@ -25,9 +35,10 @@
             <columns>
                 <TableColumn fx:id="teamIdColumn" prefWidth="100" text="Team ID" />
                 <TableColumn fx:id="teamCategoriesColumn" prefWidth="180" text="Animal categories" />
-                <TableColumn fx:id="teamSkillsColumn" prefWidth="260" text="Skills / equipment" />
-                <TableColumn fx:id="teamWorkloadColumn" prefWidth="120" text="Workload" />
-                <TableColumn fx:id="teamStatusColumn" prefWidth="150" text="Status" />
+                <TableColumn fx:id="teamSkillsColumn" editable="false" prefWidth="206.0" sortable="false" text="Skills " />
+                <TableColumn fx:id="teamWorkloadColumn" prefWidth="186.0" text="Equipment" />
+                <TableColumn fx:id="teamStatusColumn" prefWidth="218.0" text="Work Load" />
+            <TableColumn fx:id="teamSkillsColumn1" editable="false" prefWidth="158.0" sortable="false" text=" Status" />
             </columns>
             <placeholder>
                 <Label styleClass="muted" text="No rescue teams to display" />
@@ -52,7 +63,7 @@
             </VBox>
             <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
                 <Label text="Animal categories" />
-                <TextField fx:id="teamCategoriesInput" promptText="Enter animal categories" />
+            <ComboBox fx:id="teamAnimalCat" prefHeight="39.0" prefWidth="519.0" promptText="Select Category" />
             </VBox>
             <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
                 <Label text="Rescue skills" />
@@ -66,10 +77,7 @@
                 <Label text="Current status" />
                 <ComboBox fx:id="teamStatusInput" maxWidth="Infinity" promptText="Select status" />
             </VBox>
-            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3">
-                <Label text="Maximum simultaneous incidents" />
-                <TextField fx:id="teamCapacityInput" promptText="Enter maximum workload" />
-            </VBox>
+            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3" />
          <rowConstraints>
             <RowConstraints />
             <RowConstraints />
@@ -80,8 +88,8 @@
         <HBox alignment="CENTER_RIGHT" spacing="10">
             <Label fx:id="teamFormMessage" styleClass="message" wrapText="true" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="clearTeamButton" styleClass="secondary-button" text="Clear" />
-            <Button fx:id="saveTeamButton" styleClass="primary-button" text="Save team" />
+            <Button onAction="#clearTeam" styleClass="secondary-button" text="Clear" />
+            <Button onAction="#saveTeam" styleClass="primary-button" text="Save team" />
         </HBox>
     </VBox>
 </VBox>

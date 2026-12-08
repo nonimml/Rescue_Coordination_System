@@ -64,7 +64,7 @@ public class RescueTeam {
     public String toString() {
         String equipmentData = "";
         for (int i = 0; i < equipments.size(); i++) {
-            equipmentData += equipments.get(i).toString();
+            equipmentData += equipments.get(i).getEquipmentName();
             if (i < equipments.size() - 1) {
                 equipmentData += ";";
             }

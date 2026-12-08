@@ -12,6 +12,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class Controller {
+        //Rescue incident screen
         @FXML private Label activeCount;
         @FXML private TableColumn<?, ?> animalColumn;
         @FXML private TextField animalCountInput;
@@ -93,5 +94,35 @@ public class Controller {
         @FXML private ComboBox<?> updateStatusInput;
         @FXML private Button viewIncidentButton;
 
+        //Rescue report Screen
+        @FXML private Button clearTeamButton;
+        @FXML private Button saveTeamButton;
+        @FXML private TextField teamCapacityInput;
+        @FXML private TableColumn<?, ?> teamCategoriesColumn;
+        @FXML private TextField teamCategoriesInput;
+        @FXML private TextField teamEquipmentInput;
+        @FXML private Label teamFormMessage;
+        @FXML private TableColumn<?, ?> teamIdColumn;
+        @FXML private TextField teamIdInput;
+        @FXML private TextField teamMembersInput;
+        @FXML private TableColumn<?, ?> teamSkillsColumn;
+        @FXML private TextField teamSkillsInput;
+        @FXML private TableColumn<?, ?> teamStatusColumn;
+        @FXML private ComboBox<?> teamStatusInput;
+        @FXML private TableView<?> teamTable;
+        @FXML private TableColumn<?, ?> teamWorkloadColumn;
+        @FXML private VBox teamsView;
 
+        //Rescue report Screen
+        @FXML private Button generateReportButton;
+        @FXML private TableColumn<?, ?> reportAnimalColumn;
+        @FXML private ComboBox<?> reportFilter;
+        @FXML private TableColumn<?, ?> reportIdColumn;
+        @FXML private Label reportMessage;
+        @FXML private TableColumn<?, ?> reportPriorityColumn;
+        @FXML private TableColumn<?, ?> reportStatusColumn;
+        @FXML private ComboBox<?> reportStatusFilter;
+        @FXML private TableView<?> reportTable;
+        @FXML private TableColumn<?, ?> reportTeamColumn;
+        @FXML private VBox reportsView;
 }

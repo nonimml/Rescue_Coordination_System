@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox fx:id="teamsView" prefHeight="625" prefWidth="1150"  styleClass="workspace" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:id="teamsView" prefHeight="625" prefWidth="1150"  styleClass="workspace" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
     <padding>
         <Insets bottom="24" left="28" right="28" top="24" />
     </padding>

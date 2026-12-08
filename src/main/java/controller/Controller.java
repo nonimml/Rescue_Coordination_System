@@ -1,18 +1,19 @@
 package controller;
 
+import javafx.fxml.FXMLLoader;
 import enums.TeamStatus;
 import exception.InvalidTeamException;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import model.Equipment;
 import model.RescueTeam;
 import service.IncidentManager;
 import util.FileManager;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.io.IOException;
+import java.util.*;
 
 public class Controller {
 
@@ -131,6 +132,35 @@ public class Controller {
 //        @FXML private TableColumn<?, ?> reportTeamColumn;
 //        @FXML private VBox reportsView;
 
+
+        @FXML
+        private void ViewRescueTeams() throws IOException {
+
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/view/rescueTeams.fxml")
+                );
+
+                Stage stage = new Stage();
+                stage.setTitle("Rescue Teams");
+                stage.setScene(new Scene(loader.load(), 1150, 625));
+                stage.show();
+        }
+
+        @FXML
+        private void ViewRescueReports() throws IOException {
+
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/view/reports.fxml")
+                );
+
+                Stage stage = new Stage();
+                stage.setTitle("Rescue Reports");
+                stage.setScene(new Scene(loader.load(), 1150, 625));
+                stage.show();
+        }
+
+
+
         @FXML private void saveTeam()throws InvalidTeamException {
 
                 if(teamIdInput.getText().isEmpty()||
@@ -210,10 +240,10 @@ public class Controller {
                 return String.format("E%04d",eqs.size()+1);
         }
 
-        @FXML public void initialize(){
-                String[] animalCategories = {"Bird","Mammal","Reptile"};
-                teamAnimalCat.getItems().addAll(animalCategories);
-                teamStatusInput.getItems().setAll(TeamStatus.values());
-
-        }
+//        @FXML public void initialize(){
+//                String[] animalCategories = {"Bird","Mammal","Reptile"};
+//                teamAnimalCat.getItems().addAll(animalCategories);
+//                teamStatusInput.getItems().setAll(TeamStatus.values());
+//
+//        }
 }

@@ -136,7 +136,9 @@ public class Controller {
                 if(teamIdInput.getText().isEmpty()||
                         teamEquipmentInput.getText().isEmpty()||
                         teamMembersInput.getText().isEmpty()||
-                        teamSkillsInput.getText().isEmpty()){
+                        teamSkillsInput.getText().isEmpty()||
+                        teamStatusInput.getValue() == null||
+                        teamAnimalCat.getValue() == null){
                         System.out.println("Field can't be empty!");
                 }
                 try {

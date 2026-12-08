@@ -43,7 +43,9 @@ public class FileManager {
         }
     }
 
-    //public void writeIncident() throws InvalidCSVException,IOException{}
+    public void writeIncident() throws InvalidCSVException,IOException{
+
+    }
 
 
     public void assignedTeam(IncidentManager inc)throws InvalidCSVException, IOException {
@@ -54,7 +56,7 @@ public class FileManager {
             teamWriter.write("teamId,members,categories,rescueSkills,"
                     + "equipmentIds,location,status,maxCap,currentWorkLoad\n");
 
-            equipmentWriter.write("equipmentId,equipmentName\n");
+            equipmentWriter.write("Id,Name,Animal Category\n");
 
             List<RescueTeam> teams = inc.getRescueTeams();
             List<String> savedEquipmentIds = new ArrayList<>();
@@ -68,7 +70,8 @@ public class FileManager {
                     if (!savedEquipmentIds.contains(equipment.getEquipmentId())) {
                         equipmentWriter.write(
                                 equipment.getEquipmentId() + "," +
-                                        equipment.getEquipmentName() + "\n"
+                                        equipment.getEquipmentName() + ","+
+                                        equipment.getAnimalCategory()+"\n"
                         );
                         savedEquipmentIds.add(equipment.getEquipmentId());
                     }

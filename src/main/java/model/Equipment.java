@@ -4,10 +4,12 @@ public class Equipment {
 
     private String equipmentId;
     private String name;
+    private String AnimalCategory;
 
-    public Equipment(String equipmentId,String name){
+    public Equipment(String equipmentId,String name,String AnimalCategory){
         this.setEquipmentId(equipmentId);
         this.name=name;
+        this.AnimalCategory = AnimalCategory;
     }
 
     public String getEquipmentId(){
@@ -22,8 +24,12 @@ public class Equipment {
         this.equipmentId=Id;
     }
 
+    public String getAnimalCategory() {
+        return AnimalCategory;
+    }
+
     @Override
     public String toString(){
-        return name;
+        return equipmentId + "," + name + "," + AnimalCategory;
     }
 }

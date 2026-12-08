@@ -3,31 +3,27 @@ package model;
 import enums.TeamStatus;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class RescueTeam {
     private String teamId;
     private List<String> members;
-    private List<String> Categories;
+    private String Categories;
     private List<String> rescueSkills;
     private List<Equipment> equipments;
-    private String location;
     private TeamStatus status;
-    private int maxCap;
     private int currentWorkLoad;
 
-    public RescueTeam(String teamId,List<String> members,List<String> Categories,List<String> rescueSkills,List<Equipment> equipments,String location,
-                          TeamStatus status,
-                          int maxCap,
-                          int currentWorkLoad){
+    public RescueTeam(String teamId,List<String> members,String Categories,
+                      List<String> rescueSkills,
+                      List<Equipment> equipments,
+                      TeamStatus status,
+                      int currentWorkLoad){
         this.teamId = teamId;
         this.members = members;
         this.Categories = Categories;
         this.rescueSkills = rescueSkills;
         this.equipments = equipments;
-        this.location = location;
         this.setStatus(status);
-        this.maxCap = maxCap;
         this.currentWorkLoad = currentWorkLoad;
 
     }
@@ -40,7 +36,7 @@ public class RescueTeam {
         return members;
     }
 
-    public List<String> getCategories() {
+    public String getCategories() {
         return Categories;
     }
 
@@ -48,16 +44,8 @@ public class RescueTeam {
         return currentWorkLoad;
     }
 
-    public int getMaxCap() {
-        return maxCap;
-    }
-
     public TeamStatus getStatus() {
         return status;
-    }
-
-    public String getLocation() {
-        return location;
     }
 
     public List<Equipment> getEquipments() {
@@ -83,9 +71,7 @@ public class RescueTeam {
         }
         return teamId + "," +String.join(";", members) + "," +String.join(";", Categories) + "," +String.join(";", rescueSkills) + "," +
                 equipmentData + "," +
-                location + "," +
                 status + "," +
-                maxCap + "," +
                 currentWorkLoad;
     }
 

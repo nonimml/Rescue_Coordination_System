@@ -174,12 +174,10 @@ public class Controller {
                 try {
                         String id = readTeamId(teamIdInput.getText());
                         String animalCat = teamAnimalCat.getValue();
-                        List<String> names = Arrays.asList(
-                                teamMembersInput.getText().split(","));
-                        List<String> skills = Arrays.asList(
-                                teamSkillsInput.getText().split(","));
+                        List<String> names = parseLine(teamMembersInput.getText());
+                        List<String> skills = parseLine(teamSkillsInput.getText());
                         List<Equipment> equipments = new ArrayList<>();
-                        for (String name : teamEquipmentInput.getText().split(",")) {
+                        for (String name : parseLine(teamEquipmentInput.getText())){
                                 equipments.add(new Equipment(genarateID(equipments),name.trim(),animalCat));
                         }
                         TeamStatus status = teamStatusInput.getValue();
@@ -240,10 +238,23 @@ public class Controller {
                 return String.format("E%04d",eqs.size()+1);
         }
 
-//        @FXML public void initialize(){
-//                String[] animalCategories = {"Bird","Mammal","Reptile"};
-//                teamAnimalCat.getItems().addAll(animalCategories);
-//                teamStatusInput.getItems().setAll(TeamStatus.values());
-//
-//        }
+        private List<String> parseLine(String input){
+                String characters = "[,.:;'\"|]";
+                String[] rawFiled = input.split(characters,-1);
+                List<String> items = new ArrayList<>();
+                for(String field : rawFiled){
+                        items.add(field);
+                }return items;
+        }
+
+        @FXML public void initialize(){
+                if(teamAnimalCat != null){
+                        String[] animalCategories = {"Bird","Mammal","Reptile"};
+                        teamAnimalCat.getItems().addAll(animalCategories);
+                }
+                if(teamStatusInput != null){
+                        teamStatusInput.getItems().setAll(TeamStatus.values());
+
+                }
+        }
 }

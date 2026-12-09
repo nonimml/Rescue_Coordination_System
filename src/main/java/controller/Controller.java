@@ -1,5 +1,9 @@
 package controller;
 
+import enums.AnimalCondition;
+import enums.PriorityLevel;
+import exception.InvalidCSVException;
+import exception.InvalidIncidentException;
 import javafx.fxml.FXMLLoader;
 import enums.TeamStatus;
 import exception.InvalidTeamException;
@@ -8,8 +12,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import model.Equipment;
-import model.RescueTeam;
+import model.*;
 import service.IncidentManager;
 import util.FileManager;
 import java.io.IOException;
@@ -106,7 +109,6 @@ public class Controller {
         @FXML private TextField teamCapacityInput;
         @FXML private TableColumn<?, ?> teamCategoriesColumn;
         @FXML private TextField teamEquipmentInput;
-        @FXML private Label teamFormMessage;
         @FXML private TableColumn<?, ?> teamIdColumn;
         @FXML private TextField teamIdInput;
         @FXML private TextField teamMembersInput;
@@ -119,18 +121,30 @@ public class Controller {
         @FXML private TableColumn<?, ?> teamWorkloadColumn;
         @FXML private VBox teamsView;
 
-        //Rescue report Screen
+//        Rescue report Screen
 //        @FXML private Button generateReportButton;
 //        @FXML private TableColumn<?, ?> reportAnimalColumn;
 //        @FXML private ComboBox<?> reportFilter;
 //        @FXML private TableColumn<?, ?> reportIdColumn;
-//        @FXML private Label reportMessage;
 //        @FXML private TableColumn<?, ?> reportPriorityColumn;
 //        @FXML private TableColumn<?, ?> reportStatusColumn;
 //        @FXML private ComboBox<?> reportStatusFilter;
 //        @FXML private TableView<?> reportTable;
 //        @FXML private TableColumn<?, ?> reportTeamColumn;
 //        @FXML private VBox reportsView;
+
+        //report Incident Screen
+        @FXML private TextField animalCountInput;
+        @FXML private ComboBox<String> animalTypeInput;
+        @FXML private ComboBox<AnimalCondition> conditionInput;
+        @FXML private ComboBox<String> dangerInput;
+        @FXML private TextField equipmentInput;
+        @FXML private TextField incidentIdInput;
+        @FXML private TextField locationInput;
+        @FXML private TextField reporterContactInput;
+        @FXML private TextField reporterNameInput;
+        @FXML private ComboBox<PriorityLevel> priorityLevel;
+
 
 
         @FXML
@@ -169,6 +183,47 @@ public class Controller {
                 stage.show();
         }
 
+        @FXML private void report()throws InvalidIncidentException,IOException{
+                if(animalCountInput.getText().isEmpty()||animalTypeInput.getValue() == null||conditionInput.getValue() == null||
+                        dangerInput.getValue() == null||equipmentInput.getText().isEmpty()||
+                        locationInput.getText().isEmpty()||reporterContactInput.getText().isEmpty()||reporterNameInput.getText().isEmpty()||
+                        priorityLevel.getValue() == null
+                ){
+                        System.out.println("Field Can't be empty");
+                        return;
+                }
+                try {
+                        String id = generateIncidentId();
+                        AnimalCondition condition = conditionInput.getValue();
+                        Animal animal = switch (animalTypeInput.getValue()) {
+                                case "Bird"    -> new Bird(condition);
+                                case "Mammal"  -> new Mammal(condition);
+                                case "Reptile" -> new Reptile(condition);
+                                default -> throw new IllegalArgumentException("Unknown animal");
+                        };
+                        String location = locationInput.getText();
+                        int animalCount = readInt(animalCountInput.getText());
+                        boolean isDangered = (dangerInput.getValue().equalsIgnoreCase("Yes")) ? true : false;
+                        String equipments = equipmentInput.getText();
+                        String reporter = reporterNameInput.getText();
+                        int contact = readContact(reporterContactInput.getText());
+                        PriorityLevel level = priorityLevel.getValue();
+                        Reporter reporterDetails = new Reporter(reporter,contact);
+                        RescueIncident incident = new RescueIncident(
+                                id,animal,condition,location,animalCount,isDangered,equipments,reporterDetails,level
+                        );
+                        manager.getIncidents().add(incident);
+                        fileManager.writeIncident(manager);
+
+                }catch (InvalidIncidentException e){} catch (InvalidCSVException e) {
+                    throw new RuntimeException(e);
+                }
+        }
+
+        @FXML private void cancelReport() {
+
+        }
+
 
 
         @FXML private void saveTeam()throws InvalidTeamException {
@@ -188,7 +243,7 @@ public class Controller {
                         List<String> skills = parseLine(teamSkillsInput.getText());
                         List<Equipment> equipments = new ArrayList<>();
                         for (String name : parseLine(teamEquipmentInput.getText())){
-                                equipments.add(new Equipment(genarateID(equipments),name.trim(),animalCat));
+                                equipments.add(new Equipment(generateID(equipments),name.trim(),animalCat));
                         }
                         TeamStatus status = teamStatusInput.getValue();
                         RescueTeam rt = new RescueTeam(id,names,animalCat,skills,equipments,status,12);
@@ -244,8 +299,12 @@ public class Controller {
                         return code;
         }
 
-        private String genarateID(List<Equipment> eqs){
+        private String generateID(List<Equipment> eqs){
                 return String.format("E%04d",eqs.size()+1);
+        }
+
+        private String generateIncidentId(){
+                return String.format("INC%04d",manager.getIncidents().size()+1);
         }
 
         private List<String> parseLine(String input){
@@ -257,14 +316,46 @@ public class Controller {
                 }return items;
         }
 
-        @FXML public void initialize(){
-                if(teamAnimalCat != null){
-                        String[] animalCategories = {"Bird","Mammal","Reptile"};
-                        teamAnimalCat.getItems().addAll(animalCategories);
+        private Integer readInt(String value){
+                try {
+                        int Number = Integer.parseInt(value);
+                        if(!(Number < 0)){
+                                return Number;
+                        }
+                        System.out.println("Enter Number");
+                } catch (Exception e) {
+                        System.out.println("Enter a numerical value not a String");
                 }
-                if(teamStatusInput != null){
+                return 0;
+        }
+
+        private Integer readContact(String value){
+                try {
+                    int contactNumber = Integer.parseInt(value);
+                    if(value.length() == 10){
+                            return contactNumber;
+                    }
+                    System.out.println("Contact Invalid");
+                }catch (Exception e){
+                        System.out.println("Contact not valid! example : 0706510392");
+                }
+                return 0;
+        }
+
+        @FXML public void initialize(){
+                String[] animalCategories = {"Bird","Mammal","Reptile"};
+                if(teamAnimalCat != null && teamStatusInput != null){
+                        teamAnimalCat.getItems().addAll(animalCategories);
                         teamStatusInput.getItems().setAll(TeamStatus.values());
 
+                }
+                if(animalTypeInput != null && conditionInput != null && dangerInput != null && priorityLevel != null){
+                        incidentIdInput.setText(generateIncidentId());
+                        incidentIdInput.setDisable(true);
+                        animalTypeInput.getItems().addAll(animalCategories);
+                        conditionInput.getItems().setAll(AnimalCondition.values());
+                        dangerInput.getItems().setAll("Yes","No");
+                        priorityLevel.getItems().setAll(PriorityLevel.values());
                 }
         }
 }

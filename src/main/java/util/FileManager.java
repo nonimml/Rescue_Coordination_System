@@ -3,13 +3,10 @@ import enums.AnimalCondition;
 import enums.IncidentStatus;
 import enums.PriorityLevel;
 import exception.InvalidCSVException;
-import model.Equipment;
-import model.Reporter;
-import model.RescueIncident;
-import model.RescueTeam;
+import exception.InvalidIncidentException;
+import model.*;
 import service.IncidentManager;
 import java.io.*;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -19,34 +16,50 @@ public class FileManager {
     private File REPORTSFILE = new File("data/reports.csv");
     private File EQUIPMENTS = new File("data/equipments.csv");
 
-    public void loadIncidents()throws InvalidCSVException,IOException {
+    public void loadIncidents(IncidentManager manager)throws InvalidCSVException,IOException {
         Scanner FileReader = new Scanner(INCIDENTSFILE);
-        while (FileReader.hasNextLine()){
-            String[] Fields = FileReader.nextLine().split(",",-1);
-            if (Fields.length != 12) {
+        if (FileReader.hasNextLine()) {
+            FileReader.nextLine();
+        }
+        int lineNumber = 1;
+        while (FileReader.hasNextLine()) {
+            String row = FileReader.nextLine();
+            lineNumber++;
+
+            String[] Fields = row.split(",", -1);
+            if (Fields.length != 10) {
                 throw new InvalidCSVException(
-                        "Invalid CSV format: ");
+                        "Invalid CSV format");
             }
 
             String incidentId = Fields[0];
             String animalType = Fields[1];
             AnimalCondition condition = AnimalCondition.valueOf(Fields[2]);
+            Animal animal = switch (animalType) {
+                case "Bird" -> new Bird(condition);
+                case "Mammal" -> new Mammal(condition);
+                case "Reptile" -> new Reptile(condition);
+                default -> throw new InvalidCSVException("Unknown animal");
+            };
             String location = Fields[3];
             int animalCount = Integer.parseInt(Fields[4]);
             boolean immediateDanger = Boolean.parseBoolean(Fields[5]);
-            String specialRequirements = Fields[7];
-            String[] values = Fields[8].split(":");
-            Reporter reporter = new Reporter(values[0],Integer.parseInt(values[1]));
-            PriorityLevel priorityLevel = PriorityLevel.valueOf(Fields[10]);
-            IncidentStatus status = IncidentStatus.valueOf(Fields[11]);
-
+            String specialRequirements = Fields[6];
+            String[] values = Fields[7].split(":");
+            Reporter reporter = new Reporter(values[0].trim(),Integer.parseInt(values[1].trim()));
+            PriorityLevel priorityLevel = PriorityLevel.valueOf(Fields[8]);
+            IncidentStatus status = IncidentStatus.valueOf(Fields[9]);
+            RescueIncident incident = new RescueIncident(
+                    incidentId,animal,condition,location,animalCount,immediateDanger,specialRequirements,reporter,priorityLevel,status
+            );
+            manager.getIncidents().add(incident);
 
         }
     }
 
     public void writeIncident(IncidentManager inc) throws InvalidCSVException,IOException{
             try (FileWriter incidentWriter = new FileWriter(INCIDENTSFILE)){
-                incidentWriter.write("incidentId,animalType,location,animalCount,immediateDanger," +
+                incidentWriter.write("incidentId,animalType,Animal Condition,location,animalCount,immediateDanger," +
                         "Special equipments,reporter,Priority level,status\n");
                 List<RescueIncident> rescueIncidents = inc.getIncidents();
                 for (int i = 0; i < rescueIncidents.size(); i++) {

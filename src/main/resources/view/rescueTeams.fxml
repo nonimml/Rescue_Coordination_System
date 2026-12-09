@@ -47,36 +47,43 @@
     </VBox>
 
     <VBox spacing="12" styleClass="card">
-        <Label styleClass="section-title" text="Team profile / Registration" />
+        <Label styleClass="section-title" text="Team Registration" />
         <GridPane hgap="20" vgap="10">
             <columnConstraints>
                 <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
                 <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
             </columnConstraints>
             <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                <Label text="Team ID" />
-                <TextField fx:id="teamIdInput" promptText="Enter team ID" />
+            <children>
+                   <Label text="Animal categories" />
+               <ComboBox fx:id="teamAnimalCat" prefHeight="39.0" prefWidth="519.0" promptText="Select Category" />
+            </children>
             </VBox>
             <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                <Label text="Team members" />
-                <TextField fx:id="teamMembersInput" promptText="Enter member names" />
+            <children>
+                   <Label text="Rescue skills" />
+                   <TextField fx:id="teamSkillsInput" promptText="Enter rescue skills" />
+            </children>
             </VBox>
             <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                <Label text="Animal categories" />
-            <ComboBox fx:id="teamAnimalCat" prefHeight="39.0" prefWidth="519.0" promptText="Select Category" />
+            <children>
+                   <Label text="Available equipment" />
+                   <TextField fx:id="teamEquipmentInput" promptText="Enter equipment" />
+            </children>
             </VBox>
             <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                <Label text="Rescue skills" />
-                <TextField fx:id="teamSkillsInput" promptText="Enter rescue skills" />
+            <children>
+                   <Label text="Current status" />
+                   <ComboBox fx:id="teamStatusInput" maxWidth="Infinity" promptText="Select status" />
+            </children>
             </VBox>
             <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
-                <Label text="Available equipment" />
-                <TextField fx:id="teamEquipmentInput" promptText="Enter equipment" />
+            <children>
+                   <Label text="Team members" />
+                   <TextField fx:id="teamMembersInput" promptText="Enter member names" />
+            </children>
             </VBox>
-            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                <Label text="Current status" />
-                <ComboBox fx:id="teamStatusInput" maxWidth="Infinity" promptText="Select status" />
-            </VBox>
+            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3" />
          <rowConstraints>
             <RowConstraints />

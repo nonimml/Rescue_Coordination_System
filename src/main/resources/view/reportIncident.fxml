@@ -65,13 +65,21 @@
                 <Label text="Required equipment" />
                 <TextField fx:id="equipmentInput" promptText="Equipment names, separated by commas" />
             </VBox>
-            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <children>
+               <Label text="Incident Status" />
+               <ComboBox fx:id="incidentStatus" prefHeight="39.0" prefWidth="527.0" promptText="Select Incident Status" />
+            </children></VBox>
 
             <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="5">
                 <Label text="Reporter name" />
                 <TextField fx:id="reporterNameInput" promptText="Enter reporter name" />
             </VBox>
-            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <children>
+               <Label prefHeight="17.0" prefWidth="135.0" text="Assign Team" />
+               <ComboBox fx:id="selectTeam" prefHeight="39.0" prefWidth="538.0" promptText="Select a team by ID" />
+            </children></VBox>
          <rowConstraints>
             <RowConstraints />
             <RowConstraints />

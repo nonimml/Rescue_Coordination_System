@@ -4,6 +4,7 @@ import enums.IncidentStatus;
 import enums.PriorityLevel;
 import exception.InvalidCSVException;
 import model.Equipment;
+import model.RescueIncident;
 import model.RescueTeam;
 import service.IncidentManager;
 import java.io.*;
@@ -43,8 +44,16 @@ public class FileManager {
         }
     }
 
-    public void writeIncident() throws InvalidCSVException,IOException{
-
+    public void writeIncident(IncidentManager inc) throws InvalidCSVException,IOException{
+            try (FileWriter incidentWriter = new FileWriter(INCIDENTSFILE)){
+                incidentWriter.write("incidentId,animalType,location,animalCount,immediateDanger," +
+                        "Special equipments,reporter,Priority level\n");
+                List<RescueIncident> rescueIncidents = inc.getIncidents();
+                for (int i = 0; i < rescueIncidents.size(); i++) {
+                    RescueIncident incident = rescueIncidents.get(i);
+                    incidentWriter.write(incident.toString() + "\n");
+                }
+            }
     }
 
 
@@ -77,8 +86,6 @@ public class FileManager {
                     }
                 }
             }
-            teamWriter.close();
-            equipmentWriter.close();
         }
 
     }

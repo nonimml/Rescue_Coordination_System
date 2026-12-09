@@ -47,7 +47,7 @@ public class FileManager {
     public void writeIncident(IncidentManager inc) throws InvalidCSVException,IOException{
             try (FileWriter incidentWriter = new FileWriter(INCIDENTSFILE)){
                 incidentWriter.write("incidentId,animalType,location,animalCount,immediateDanger," +
-                        "Special equipments,reporter,Priority level\n");
+                        "Special equipments,reporter,Priority level,status\n");
                 List<RescueIncident> rescueIncidents = inc.getIncidents();
                 for (int i = 0; i < rescueIncidents.size(); i++) {
                     RescueIncident incident = rescueIncidents.get(i);

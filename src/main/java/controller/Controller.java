@@ -209,9 +209,10 @@ public class Controller {
                         String reporter = reporterNameInput.getText();
                         int contact = readContact(reporterContactInput.getText());
                         PriorityLevel level = priorityLevel.getValue();
+                        IncidentStatus status = incidentStatus.getValue();
                         Reporter reporterDetails = new Reporter(reporter,contact);
                         RescueIncident incident = new RescueIncident(
-                                id,animal,condition,location,animalCount,isDangered,equipments,reporterDetails,level
+                                id,animal,condition,location,animalCount,isDangered,equipments,reporterDetails,level,status
                         );
                         manager.getIncidents().add(incident);
                         fileManager.writeIncident(manager);

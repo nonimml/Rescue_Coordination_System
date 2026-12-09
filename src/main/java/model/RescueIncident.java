@@ -21,7 +21,7 @@ public class RescueIncident {
     private RescueTeam assignedTeam;
 
     public RescueIncident(String incidentId, Animal animal,AnimalCondition condition, String location, int animalCount, boolean immediateDanger,
-                          String equipment, Reporter reporter, PriorityLevel level){
+                          String equipment, Reporter reporter, PriorityLevel level,IncidentStatus status){
         this.incidentId = incidentId;
         this.animal = animal;
         this.condition = condition;
@@ -31,6 +31,7 @@ public class RescueIncident {
         this.equipment = equipment;
         this.reporter = reporter;
         this.level = level;
+        this.status = status;
 
     }
 
@@ -88,7 +89,7 @@ public class RescueIncident {
 
     @Override
     public String toString(){
-        return incidentId + "," + animal + "," + "," + condition +location+","+animalCount+","+immediateDanger+","+
+        return incidentId + "," + animal + "," + condition +location+","+animalCount+","+immediateDanger+","+
                 equipment + "," + reporter + "," + level + "," + status;
     }
 }

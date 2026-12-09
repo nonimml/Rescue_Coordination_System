@@ -88,7 +88,7 @@ public class RescueIncident {
 
     @Override
     public String toString(){
-        return incidentId + "," + animal + "," + location+","+animalCount+","+immediateDanger+","+
-                equipment+","+reporter+","+level;
+        return incidentId + "," + animal + "," + "," + condition +location+","+animalCount+","+immediateDanger+","+
+                equipment + "," + reporter + "," + level + "," + status;
     }
 }

@@ -17,5 +17,5 @@ public abstract class Animal {
         this.condition = condition;
     }
 
-    public abstract String getAnimalType();
+    public abstract String toString();
 }

@@ -9,7 +9,7 @@ public class Mammal extends Animal {
     }
 
     @Override
-    public String getAnimalType() {
+    public String toString() {
         return "Mammal";
     }
 }

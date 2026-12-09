@@ -37,7 +37,7 @@
       <VBox fx:id="incidentQueueView" spacing="20">
         <HBox alignment="CENTER_LEFT" spacing="12">
           <VBox spacing="5"><Label styleClass="page-title" text="Incidents" /></VBox>
-          <Region HBox.hgrow="ALWAYS" /><Button fx:id="newIncidentButton" styleClass="primary-button" text="+ Report incident" />
+          <Region HBox.hgrow="ALWAYS" /><Button onAction="#reportNewIncident" styleClass="primary-button" text="+ Report incident" />
         </HBox>
         <HBox spacing="16">
           <VBox maxWidth="Infinity" spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS"><Label styleClass="muted" text="Pending assignment" /><Label fx:id="pendingCount" styleClass="stat-value" text="" /></VBox>

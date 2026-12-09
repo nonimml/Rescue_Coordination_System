@@ -141,7 +141,6 @@ public class Controller {
                 );
 
                 Stage stage = new Stage();
-                stage.setTitle("Rescue Teams");
                 stage.setScene(new Scene(loader.load(), 1150, 625));
                 stage.show();
         }
@@ -154,7 +153,18 @@ public class Controller {
                 );
 
                 Stage stage = new Stage();
-                stage.setTitle("Rescue Reports");
+                stage.setScene(new Scene(loader.load(), 1150, 625));
+                stage.show();
+        }
+
+        @FXML
+        private void reportNewIncident() throws IOException {
+
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/view/reportIncident.fxml")
+                );
+
+                Stage stage = new Stage();
                 stage.setScene(new Scene(loader.load(), 1150, 625));
                 stage.show();
         }
@@ -196,17 +206,17 @@ public class Controller {
                 teamStatusInput.getSelectionModel().clearSelection();
         }
 
-        private String readTeamId(String itemCode) {
-                        if (itemCode == null || itemCode.length() != 4) {
+        private String readTeamId(String code) {
+                        if (code == null || code.length() != 4) {
                                 System.out.println("Invalid TeamID");
                                 return null;
 
                         }
-                        boolean flagCodeChar = (itemCode.charAt(0) == 'T');
+                        boolean flagCodeChar = (code.charAt(0) == 'T');
 
                         boolean flagCodedigit = true;
                         for (int i = 1; i < 4; i++) {
-                                if (!Character.isDigit(itemCode.charAt(i))) {
+                                if (!Character.isDigit(code.charAt(i))) {
                                         flagCodedigit = false;
                                 }
                         }
@@ -214,7 +224,7 @@ public class Controller {
                         boolean flagCodeExist = false;
                         if (flagCodeChar && flagCodedigit) {
                                 for (int j = 0; j < manager.getRescueTeams().size(); j++) {
-                                        if (itemCode.equals(manager.getRescueTeams().get(j).getTeamId())) {
+                                        if (code.equals(manager.getRescueTeams().get(j).getTeamId())) {
                                                 flagCodeExist = true;
                                                 break;
 
@@ -231,7 +241,7 @@ public class Controller {
                                 System.out.println("TeamId invalid");
                                 return null;
                         }
-                        return itemCode;
+                        return code;
         }
 
         private String genarateID(List<Equipment> eqs){

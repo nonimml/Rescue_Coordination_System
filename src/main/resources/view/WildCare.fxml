@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="600" prefWidth="1000" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
+<BorderPane prefHeight="625" prefWidth="1150" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
   <left>
     <VBox prefWidth="210" spacing="12" styleClass="sidebar">
       <padding><Insets bottom="24" left="16" right="16" top="28" /></padding>

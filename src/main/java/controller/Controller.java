@@ -1,6 +1,7 @@
 package controller;
 
 import enums.AnimalCondition;
+import enums.IncidentStatus;
 import enums.PriorityLevel;
 import exception.InvalidCSVException;
 import exception.InvalidIncidentException;
@@ -110,7 +111,6 @@ public class Controller {
         @FXML private TableColumn<?, ?> teamCategoriesColumn;
         @FXML private TextField teamEquipmentInput;
         @FXML private TableColumn<?, ?> teamIdColumn;
-        @FXML private TextField teamIdInput;
         @FXML private TextField teamMembersInput;
         @FXML private TableColumn<?, ?> teamSkillsColumn;
         @FXML private TextField teamSkillsInput;
@@ -144,7 +144,8 @@ public class Controller {
         @FXML private TextField reporterContactInput;
         @FXML private TextField reporterNameInput;
         @FXML private ComboBox<PriorityLevel> priorityLevel;
-
+        @FXML private ComboBox<IncidentStatus> incidentStatus;
+        @FXML private ComboBox<String> selectTeam;
 
 
         @FXML
@@ -238,8 +239,7 @@ public class Controller {
 
         @FXML private void saveTeam()throws InvalidTeamException {
 
-                if(teamIdInput.getText().isEmpty()||
-                        teamEquipmentInput.getText().isEmpty()||
+                if(teamEquipmentInput.getText().isEmpty()||
                         teamMembersInput.getText().isEmpty()||
                         teamSkillsInput.getText().isEmpty()||
                         teamStatusInput.getValue() == null||
@@ -247,23 +247,30 @@ public class Controller {
                         System.out.println("Field can't be empty!");
                 }
                 try {
-                        String id = readTeamId(teamIdInput.getText());
+                        
                         String animalCat = teamAnimalCat.getValue();
+                        String id = generateTeamId(animalCat);
                         List<String> names = parseLine(teamMembersInput.getText());
                         List<String> skills = parseLine(teamSkillsInput.getText());
                         List<Equipment> equipments = new ArrayList<>();
-                        for (String name : parseLine(teamEquipmentInput.getText())){
-                                equipments.add(new Equipment(generateID(equipments),name.trim(),animalCat));
+                        for (String name : parseLine(teamEquipmentInput.getText())) {
+                                String equipmentId = generateID(manager.getEquipments());
+                                Equipment equipment = new Equipment(equipmentId, name.trim(), animalCat);
+
+                                equipments.add(equipment);
+                                manager.getEquipments().add(equipment);
                         }
                         TeamStatus status = teamStatusInput.getValue();
                         RescueTeam rt = new RescueTeam(id,names,animalCat,skills,equipments,status,12);
-//                        manager.getRescueTeams().add(rt);
-//                        fileManager.assignedTeam(manager);
-                }catch (Exception e){}
+                        manager.getRescueTeams().add(rt);
+                        fileManager.assignedTeam(manager);
+                        System.out.println("Team saved");
+                }catch (Exception e){
+                        System.out.println("Failed!");
+                }
         }
 
         @FXML private void clearTeam(){
-                teamIdInput.clear();
                 teamEquipmentInput.clear();
                 teamMembersInput.clear();
                 teamSkillsInput.clear();
@@ -271,42 +278,10 @@ public class Controller {
                 teamStatusInput.getSelectionModel().clearSelection();
         }
 
-        private String readTeamId(String code) {
-                        if (code == null || code.length() != 4) {
-                                System.out.println("Invalid TeamID");
-                                return null;
-
-                        }
-                        boolean flagCodeChar = (code.charAt(0) == 'T');
-
-                        boolean flagCodedigit = true;
-                        for (int i = 1; i < 4; i++) {
-                                if (!Character.isDigit(code.charAt(i))) {
-                                        flagCodedigit = false;
-                                }
-                        }
-
-                        boolean flagCodeExist = false;
-                        if (flagCodeChar && flagCodedigit) {
-                                for (int j = 0; j < manager.getRescueTeams().size(); j++) {
-                                        if (code.equals(manager.getRescueTeams().get(j).getTeamId())) {
-                                                flagCodeExist = true;
-                                                break;
-
-                                        }
-                                }
-                        }
-                        if (!flagCodeChar) {
-                                System.out.println("TeamId invalid");
-                                return null;
-                        } else if (!flagCodedigit) {
-                                System.out.println("TeamId invalid");
-                                return null;
-                        } else if (flagCodeExist) {
-                                System.out.println("TeamId invalid");
-                                return null;
-                        }
-                        return code;
+        private String generateTeamId(String category) {
+                if(category.equalsIgnoreCase("Bird")) return String.format("B%03d",manager.getRescueTeams().size()+1);
+                else if (category.equalsIgnoreCase("Mammal") )return String.format("M%03d",manager.getRescueTeams().size()+1);
+                else return String.format("R%03d",manager.getRescueTeams().size()+1);
         }
 
         private String generateID(List<Equipment> eqs){
@@ -366,6 +341,7 @@ public class Controller {
                         conditionInput.getItems().setAll(AnimalCondition.values());
                         dangerInput.getItems().setAll("Yes","No");
                         priorityLevel.getItems().setAll(PriorityLevel.values());
+                        incidentStatus.getItems().setAll(IncidentStatus.values());
                 }
         }
 }

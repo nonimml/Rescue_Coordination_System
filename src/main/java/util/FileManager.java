@@ -4,6 +4,7 @@ import enums.IncidentStatus;
 import enums.PriorityLevel;
 import exception.InvalidCSVException;
 import model.Equipment;
+import model.Reporter;
 import model.RescueIncident;
 import model.RescueTeam;
 import service.IncidentManager;
@@ -33,10 +34,9 @@ public class FileManager {
             String location = Fields[3];
             int animalCount = Integer.parseInt(Fields[4]);
             boolean immediateDanger = Boolean.parseBoolean(Fields[5]);
-            int environmentalRisk = Integer.parseInt(Fields[6]);
             String specialRequirements = Fields[7];
-            String reporterContact = Fields[8];
-            int priorityScore = Integer.parseInt(Fields[9]);
+            String[] values = Fields[8].split(":");
+            Reporter reporter = new Reporter(values[0],Integer.parseInt(values[1]));
             PriorityLevel priorityLevel = PriorityLevel.valueOf(Fields[10]);
             IncidentStatus status = IncidentStatus.valueOf(Fields[11]);
 
@@ -63,33 +63,19 @@ public class FileManager {
              FileWriter equipmentWriter = new FileWriter(EQUIPMENTS)) {
 
             teamWriter.write("teamId,members,categories,rescueSkills,"
-                    + "equipmentIds,location,status,maxCap,currentWorkLoad\n");
+                    + "equipments,status,maxCap\n");
+
+            for (RescueTeam team : inc.getRescueTeams()) {
+                teamWriter.write(team.toString() + "\n");
+            }
 
             equipmentWriter.write("Id,Name,Animal Category\n");
-
-            List<RescueTeam> teams = inc.getRescueTeams();
-            List<String> savedEquipmentIds = new ArrayList<>();
-
-            for (int i = 0; i < teams.size(); i++) {
-                RescueTeam team = teams.get(i);
-                teamWriter.write(team.toString() + "\n");
-                List<Equipment> equipments = team.getEquipments();
-                for (int j = 0; j < equipments.size(); j++) {
-                    Equipment equipment = equipments.get(j);
-                    if (!savedEquipmentIds.contains(equipment.getEquipmentId())) {
-                        equipmentWriter.write(
-                                equipment.getEquipmentId() + "," +
-                                        equipment.getEquipmentName() + ","+
-                                        equipment.getAnimalCategory()+"\n"
-                        );
-                        savedEquipmentIds.add(equipment.getEquipmentId());
-                    }
-                }
+            for (Equipment equipment : inc.getEquipments()) {
+                equipmentWriter.write(equipment.getEquipmentId() + ","
+                        + equipment.getEquipmentName() + ","
+                        + equipment.getAnimalCategory() + "\n");
             }
         }
 
     }
-
-
-
 }

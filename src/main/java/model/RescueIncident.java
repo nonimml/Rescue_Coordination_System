@@ -1,6 +1,8 @@
 package model;
 
+import enums.AnimalCondition;
 import enums.IncidentStatus;
+import enums.PriorityLevel;
 import javafx.scene.layout.Priority;
 
 import java.util.List;
@@ -8,26 +10,26 @@ import java.util.List;
 public class RescueIncident {
     private String incidentId;
     private Animal animal;
+    private AnimalCondition condition;
     private String location;
     private int animalCount;
     private boolean immediateDanger;
-    private List<Equipment> equipment;
+    private String equipment;
     private Reporter reporter;
-    private Priority level;
+    private PriorityLevel level;
     private IncidentStatus status;
     private RescueTeam assignedTeam;
-    private List<String> skills;
 
-    public RescueIncident(String incidentId,Animal animal,String location,int animalCount,boolean immediateDanger,
-                          List<Equipment> equipment,Reporter reporter,List<String> skills,Priority level){
+    public RescueIncident(String incidentId, Animal animal,AnimalCondition condition, String location, int animalCount, boolean immediateDanger,
+                          String equipment, Reporter reporter, PriorityLevel level){
         this.incidentId = incidentId;
         this.animal = animal;
+        this.condition = condition;
         this.location = location;
         this.animalCount = animalCount;
         this.immediateDanger = immediateDanger;
         this.equipment = equipment;
         this.reporter = reporter;
-        this.skills = skills;
         this.level = level;
 
     }
@@ -52,7 +54,7 @@ public class RescueIncident {
         return immediateDanger;
     }
 
-    public List<Equipment> getEquipment() {
+    public String getEquipment() {
         return equipment;
     }
 
@@ -64,12 +66,12 @@ public class RescueIncident {
         return status;
     }
 
-    public Priority getLevel() {
+    public PriorityLevel getLevel() {
         return level;
     }
 
-    public List<String> getSkills() {
-        return skills;
+    public AnimalCondition getCondition() {
+        return condition;
     }
 
     public RescueTeam getAssignedTeam() {
@@ -82,5 +84,11 @@ public class RescueIncident {
 
     public void setStatus(IncidentStatus status) {
         this.status = status;
+    }
+
+    @Override
+    public String toString(){
+        return incidentId + "," + animal + "," + location+","+animalCount+","+immediateDanger+","+
+                equipment+","+reporter+","+level;
     }
 }

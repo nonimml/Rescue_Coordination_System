@@ -221,7 +221,17 @@ public class Controller {
         }
 
         @FXML private void cancelReport() {
-
+                conditionInput.getItems().clear();
+                animalTypeInput.getItems().clear();
+                locationInput.clear();
+                animalCountInput.clear();
+                dangerInput.getItems().clear();
+                equipmentInput.clear();
+                reporterNameInput.clear();
+                reporterContactInput.clear();
+                priorityLevel.getItems().clear();
+                Stage stage = (Stage) locationInput.getScene().getWindow();
+                stage.close();
         }
 
 

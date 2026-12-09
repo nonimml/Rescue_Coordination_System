@@ -34,24 +34,19 @@
     <StackPane fx:id="contentArea">
       <padding><Insets bottom="24" left="28" right="28" top="24" /></padding>
       <!-- Switch visible/managed in your controller. Only the incident queue starts visible. -->
-      <VBox fx:id="incidentQueueView" spacing="20">
+      <VBox fx:id="incidentQueueView" prefHeight="593.0" prefWidth="884.0" spacing="20">
         <HBox alignment="CENTER_LEFT" spacing="12">
           <VBox spacing="5"><Label styleClass="page-title" text="Incidents" /></VBox>
-          <Region HBox.hgrow="ALWAYS" /><Button onAction="#reportNewIncident" styleClass="primary-button" text="+ Report incident" />
+          <Region prefHeight="64.0" prefWidth="628.0" HBox.hgrow="ALWAYS" /><Button onAction="#reportNewIncident" styleClass="primary-button" text="+ Report incident" />
         </HBox>
-        <HBox spacing="16">
-          <VBox maxWidth="Infinity" spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS"><Label styleClass="muted" text="Pending assignment" /><Label fx:id="pendingCount" styleClass="stat-value" text="" /></VBox>
-          <VBox maxWidth="Infinity" spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS"><Label styleClass="muted" text="Critical incidents" /><Label fx:id="criticalCount" styleClass="stat-value" text="" /></VBox>
-          <VBox maxWidth="Infinity" spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS"><Label styleClass="muted" text="Active rescues" /><Label fx:id="activeCount" styleClass="stat-value" text="" /></VBox>
-          <VBox maxWidth="Infinity" spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS"><Label styleClass="muted" text="Available teams" /><Label fx:id="availableCount" styleClass="stat-value" text="" /></VBox>
-        </HBox>
+        <HBox spacing="16" />
         <VBox spacing="16" styleClass="card" VBox.vgrow="ALWAYS">
-          <Label styleClass="section-title" text="Incident queue" />
-          <HBox spacing="12"><TextField fx:id="incidentSearch" promptText="Search incidents…" HBox.hgrow="ALWAYS" /><ComboBox fx:id="priorityFilter" prefWidth="170" promptText="All priorities" /><ComboBox fx:id="incidentStatusFilter" prefWidth="170" promptText="All statuses" /></HBox>
-          <TableView fx:id="incidentTable" VBox.vgrow="ALWAYS"><columns>
+          <Label prefHeight="37.0" prefWidth="124.0" styleClass="section-title" text="Incident queue" />
+          <HBox spacing="12"><TextField fx:id="incidentSearch" prefHeight="52.0" prefWidth="478.0" promptText="Search incidents…" HBox.hgrow="ALWAYS" /><ComboBox fx:id="priorityFilter" prefWidth="170" promptText="All priorities" /><ComboBox fx:id="incidentStatusFilter" prefWidth="170" promptText="All statuses" /></HBox>
+          <TableView fx:id="incidentTable" prefHeight="356.0" prefWidth="842.0" VBox.vgrow="ALWAYS"><columns>
             <TableColumn fx:id="incidentIdColumn" prefWidth="100" text="ID" /><TableColumn fx:id="animalColumn" prefWidth="205" text="Animal / condition" /><TableColumn fx:id="locationColumn" prefWidth="205" text="Location" /><TableColumn fx:id="priorityColumn" prefWidth="120" text="Priority" /><TableColumn fx:id="incidentStatusColumn" prefWidth="162.0" text="Status" />
           </columns><placeholder><Label styleClass="muted" text="No incidents to display" /></placeholder></TableView>
-          <HBox alignment="CENTER_LEFT"><Region HBox.hgrow="ALWAYS" /><Button fx:id="viewIncidentButton" styleClass="secondary-button" text="View incident" /></HBox>
+          <HBox alignment="CENTER_LEFT"><Region prefHeight="31.0" prefWidth="737.0" HBox.hgrow="ALWAYS" /><Button fx:id="viewIncidentButton" styleClass="secondary-button" text="View incident" /></HBox>
         </VBox>
       </VBox>
       <VBox fx:id="newIncidentView" managed="false" spacing="20" visible="false">

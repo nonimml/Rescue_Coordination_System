@@ -63,7 +63,7 @@
 
             <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="4">
                 <Label text="Required equipment" />
-                <TextField fx:id="equipmentInput" promptText="Equipment names, separated by commas" />
+            <ComboBox fx:id="selectEquipments" prefHeight="39.0" prefWidth="523.0" promptText="Select required equipments" />
             </VBox>
             <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="4">
             <children>

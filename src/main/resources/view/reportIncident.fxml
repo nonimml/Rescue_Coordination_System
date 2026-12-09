@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="625" prefWidth="1150" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
+    <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+    <Label styleClass="page-title" text="Report incident" />
+
+    <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+        <GridPane hgap="18" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Incident ID" />
+                <TextField fx:id="incidentIdInput" editable="false" promptText="Automatically generated" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Priority" />
+                <TextField fx:id="priorityInput" editable="false" promptText="Automatically calculated" />
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="Animal type" />
+                <ComboBox fx:id="animalTypeInput" maxWidth="Infinity" promptText="Select animal type" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label text="Condition" />
+                <ComboBox fx:id="conditionInput" maxWidth="Infinity" promptText="Select condition" />
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label text="Location" />
+                <TextField fx:id="locationInput" promptText="Enter approximate location" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label text="Number of animals" />
+                <TextField fx:id="animalCountInput" promptText="Enter number" />
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label text="Immediate danger" />
+                <ComboBox fx:id="dangerInput" maxWidth="Infinity" promptText="Select Yes or No" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Label text="Environmental risk" />
+                <ComboBox fx:id="riskInput" maxWidth="Infinity" promptText="Select risk level" />
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                <Label text="Required equipment" />
+                <TextField fx:id="equipmentInput" promptText="Equipment names, separated by commas" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <Label text="Required rescue skills" />
+                <TextField fx:id="skillsInput" promptText="Skills, separated by commas" />
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                <Label text="Reporter name" />
+                <TextField fx:id="reporterNameInput" promptText="Enter reporter name" />
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                <Label text="Reporter contact" />
+                <TextField fx:id="reporterContactInput" promptText="Enter phone number" />
+            </VBox>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+
+        <Label fx:id="incidentFormMessage" styleClass="message" wrapText="true" />
+        <Region VBox.vgrow="ALWAYS" />
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="cancelIncidentButton" styleClass="secondary-button" text="Cancel" />
+            <Button fx:id="saveIncidentButton" styleClass="primary-button" text="Save incident" />
+        </HBox>
+    </VBox>
+</VBox>

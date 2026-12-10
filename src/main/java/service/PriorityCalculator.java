@@ -14,8 +14,7 @@ public class PriorityCalculator {
 
         int score = 0;
 
-
-        //score += assessCondition(incident.getCondition());
+        score += assessCondition(incident.getCondition());
         score += assessDanger(incident.isImmediateDanger());
         score += assessAnimalCount(incident.getAnimalCount());
         return score;

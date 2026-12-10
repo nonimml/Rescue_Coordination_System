@@ -28,8 +28,10 @@
                 <TextField fx:id="incidentIdInput" editable="false" promptText="Automatically generated" />
             </VBox>
             <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                <Label text="Priority" />
-            <ComboBox fx:id="priorityLevel" prefHeight="39.0" prefWidth="537.0" promptText="Select Priority Level" />
+            <children>
+                   <Label text="Condition" />
+                   <ComboBox fx:id="conditionInput" maxWidth="Infinity" promptText="Select condition" />
+            </children>
             </VBox>
 
             <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
@@ -37,8 +39,10 @@
                 <ComboBox fx:id="animalTypeInput" maxWidth="Infinity" promptText="Select animal type" />
             </VBox>
             <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                <Label text="Condition" />
-                <ComboBox fx:id="conditionInput" maxWidth="Infinity" promptText="Select condition" />
+            <children>
+                   <Label text="Number of animals" />
+                   <TextField fx:id="animalCountInput" promptText="Enter number" />
+            </children>
             </VBox>
 
             <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
@@ -46,8 +50,10 @@
                 <TextField fx:id="locationInput" promptText="Enter approximate location" />
             </VBox>
             <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                <Label text="Number of animals" />
-                <TextField fx:id="animalCountInput" promptText="Enter number" />
+            <children>
+                   <Label text="Reporter contact" />
+                   <TextField fx:id="reporterContactInput" promptText="Enter phone number" />
+            </children>
             </VBox>
 
             <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
@@ -56,8 +62,8 @@
             </VBox>
             <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
             <children>
-                   <Label text="Reporter contact" />
-                   <TextField fx:id="reporterContactInput" promptText="Enter phone number" />
+               <Label text="Incident Status" />
+               <ComboBox fx:id="incidentStatus" prefHeight="39.0" prefWidth="527.0" promptText="Select Incident Status" />
             </children>
             </VBox>
 
@@ -67,19 +73,15 @@
             </VBox>
             <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="4">
             <children>
-               <Label text="Incident Status" />
-               <ComboBox fx:id="incidentStatus" prefHeight="39.0" prefWidth="527.0" promptText="Select Incident Status" />
+               <Label prefHeight="17.0" prefWidth="135.0" text="Assign Team" />
+               <ComboBox fx:id="selectTeam" prefHeight="39.0" prefWidth="538.0" promptText="Select a team by ID" />
             </children></VBox>
 
             <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="5">
                 <Label text="Reporter name" />
                 <TextField fx:id="reporterNameInput" promptText="Enter reporter name" />
             </VBox>
-            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="5">
-            <children>
-               <Label prefHeight="17.0" prefWidth="135.0" text="Assign Team" />
-               <ComboBox fx:id="selectTeam" prefHeight="39.0" prefWidth="538.0" promptText="Select a team by ID" />
-            </children></VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="5" />
          <rowConstraints>
             <RowConstraints />
             <RowConstraints />

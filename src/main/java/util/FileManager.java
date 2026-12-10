@@ -7,6 +7,7 @@ import exception.InvalidIncidentException;
 import model.*;
 import service.IncidentManager;
 import java.io.*;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -69,8 +70,27 @@ public class FileManager {
             }
     }
 
+    public List<Equipment> loadEquipments() throws IOException {
+        List<Equipment> equipments = new ArrayList<>();
+        try (Scanner reader = new Scanner(new FileReader(EQUIPMENTS))) {
+            if (reader.hasNextLine()) {
+                reader.nextLine();
+            }
+            while (reader.hasNextLine()) {
+                String row = reader.nextLine();
+                if (row.isBlank()) continue;
+                String[] fields = row.split(",", -1);
+                if (fields.length != 3) {
+                    throw new IOException("Invalid equipment row: " + row);
+                }
+                equipments.add(new Equipment(fields[0].trim(), fields[1].trim(), fields[2].trim()
+                ));
+            }
+        }
+        return equipments;
+    }
 
-    public void assignedTeam(IncidentManager inc)throws InvalidCSVException, IOException {
+    public void saveRescueTeams(IncidentManager inc)throws InvalidCSVException, IOException {
 
         try (FileWriter teamWriter = new FileWriter(TEAMSFILE);
              FileWriter equipmentWriter = new FileWriter(EQUIPMENTS)) {

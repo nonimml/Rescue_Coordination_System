@@ -145,7 +145,6 @@ public class Controller {
         @FXML private TextField locationInput;
         @FXML private TextField reporterContactInput;
         @FXML private TextField reporterNameInput;
-        @FXML private ComboBox<PriorityLevel> priorityLevel;
         @FXML private ComboBox<IncidentStatus> incidentStatus;
         @FXML private ComboBox<String> selectTeam;
         @FXML private ComboBox<Equipment> selectEquipments;
@@ -190,8 +189,7 @@ public class Controller {
         @FXML private void report()throws InvalidIncidentException,IOException{
                 if(animalCountInput.getText().isEmpty()||animalTypeInput.getValue() == null||conditionInput.getValue() == null||
                         dangerInput.getValue() == null||equipmentInput.getText().isEmpty()||
-                        locationInput.getText().isEmpty()||reporterContactInput.getText().isEmpty()||reporterNameInput.getText().isEmpty()||
-                        priorityLevel.getValue() == null
+                        locationInput.getText().isEmpty()||reporterContactInput.getText().isEmpty()||reporterNameInput.getText().isEmpty()
                 ){
                         System.out.println("Field Can't be empty");
                         return;
@@ -211,7 +209,6 @@ public class Controller {
                         String equipments = equipmentInput.getText();
                         String reporter = reporterNameInput.getText();
                         int contact = readContact(reporterContactInput.getText());
-                        //PriorityLevel level = priorityLevel.getValue();
                         IncidentStatus status = incidentStatus.getValue();
                         PriorityCalculator calculator = new PriorityCalculator();
                         int score = calculator.calculatePriority(condition, isDangered, animalCount);
@@ -237,7 +234,6 @@ public class Controller {
                 equipmentInput.clear();
                 reporterNameInput.clear();
                 reporterContactInput.clear();
-                priorityLevel.getItems().clear();
                 Stage stage = (Stage) locationInput.getScene().getWindow();
                 stage.close();
         }
@@ -341,13 +337,24 @@ public class Controller {
                         teamStatusInput.getItems().setAll(TeamStatus.values());
 
                 }
-                if(animalTypeInput != null && conditionInput != null && dangerInput != null && priorityLevel != null){
+                if (incidentIdInput != null) {
                         incidentIdInput.setText(generateIncidentId());
                         incidentIdInput.setDisable(true);
-                        animalTypeInput.getItems().addAll(animalCategories);
+                }
+
+                if (animalTypeInput != null) {
+                        animalTypeInput.getItems().setAll(animalCategories);
+                }
+
+                if (conditionInput != null) {
                         conditionInput.getItems().setAll(AnimalCondition.values());
-                        dangerInput.getItems().setAll("Yes","No");
-                        priorityLevel.getItems().setAll(PriorityLevel.values());
+                }
+
+                if (dangerInput != null) {
+                        dangerInput.getItems().setAll("Yes", "No");
+                }
+
+                if (incidentStatus != null) {
                         incidentStatus.getItems().setAll(IncidentStatus.values());
                 }
         }

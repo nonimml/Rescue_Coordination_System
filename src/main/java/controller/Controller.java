@@ -11,10 +11,12 @@ import exception.InvalidTeamException;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.*;
 import service.IncidentManager;
+import service.PriorityCalculator;
 import util.FileManager;
 import java.io.IOException;
 import java.util.*;
@@ -146,6 +148,7 @@ public class Controller {
         @FXML private ComboBox<PriorityLevel> priorityLevel;
         @FXML private ComboBox<IncidentStatus> incidentStatus;
         @FXML private ComboBox<String> selectTeam;
+        @FXML private ComboBox<Equipment> selectEquipments;
 
 
         @FXML
@@ -208,13 +211,16 @@ public class Controller {
                         String equipments = equipmentInput.getText();
                         String reporter = reporterNameInput.getText();
                         int contact = readContact(reporterContactInput.getText());
-                        PriorityLevel level = priorityLevel.getValue();
+                        //PriorityLevel level = priorityLevel.getValue();
                         IncidentStatus status = incidentStatus.getValue();
+                        PriorityCalculator calculator = new PriorityCalculator();
+                        int score = calculator.calculatePriority(condition, isDangered, animalCount);
+                        PriorityLevel level = calculator.classifyPriority(score);
                         Reporter reporterDetails = new Reporter(reporter,contact);
                         RescueIncident incident = new RescueIncident(
                                 id,animal,condition,location,animalCount,isDangered,equipments,reporterDetails,level,status
                         );
-                        manager.getIncidents().add(incident);
+                        manager.reportIncident(incident);
                         fileManager.writeIncident(manager);
 
                 }catch (InvalidIncidentException e){} catch (InvalidCSVException e) {

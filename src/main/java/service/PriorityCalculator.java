@@ -6,18 +6,8 @@ import model.RescueIncident;
 
 public class PriorityCalculator {
 
-    public int calculatePriority(RescueIncident incident) {
-
-        if (incident == null) {
-            throw new IllegalArgumentException("Invalid incident");
-        }
-
-        int score = 0;
-
-        score += assessCondition(incident.getCondition());
-        score += assessDanger(incident.isImmediateDanger());
-        score += assessAnimalCount(incident.getAnimalCount());
-        return score;
+    public int calculatePriority(AnimalCondition condition, boolean immediateDanger, int animalCount) {
+        return assessCondition(condition) + assessDanger(immediateDanger) + assessAnimalCount(animalCount);
     }
 
     public PriorityLevel classifyPriority(int score) {

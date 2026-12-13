@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FormController"
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller"
       styleClass="page" spacing="16" prefWidth="820">
     <Label fx:id="titleLabel" styleClass="heading"/>
     <GridPane hgap="20" vgap="12" styleClass="panel">

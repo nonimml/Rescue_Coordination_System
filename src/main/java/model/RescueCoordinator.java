@@ -1,26 +1,26 @@
 package model;
-
+import enums.IncidentStatus;
+import enums.TeamStatus;
+import exception.InvalidIncidentException;
+import exception.InvalidTeamException;
 import service.IncidentManager;
+import service.TeamMatcher;
+import java.util.List;
 
 public class RescueCoordinator {
-    private String coordinatorId;
-    private String name;
-    private IncidentManager manager;
+    private final IncidentManager manager;
+    private final TeamMatcher teamMatcher = new TeamMatcher();
 
-    public RescueCoordinator(String coordinatorId,String name,IncidentManager manager){
-        this.coordinatorId = coordinatorId;
-        this.name = name;
+    public RescueCoordinator(IncidentManager manager) {
         this.manager = manager;
     }
 
-    public String getCoordinatorId() {
-        return coordinatorId;
+    public List<RescueTeam> findSuitableTeams(RescueIncident incident) {
+        if (incident == null || incident.getStatus() != IncidentStatus.PENDING_ASSIGNMENT) {
+            return List.of();
+        }
+        return teamMatcher.findSuitableTeams(incident, manager.getRescueTeams());
     }
 
-    public String getName() {
-        return name;
-    }
-//     public String genarateReport(){
-//        return ;
-//     }
+
 }

@@ -1,4 +1,42 @@
 package service;
+import enums.IncidentStatus;
+import enums.TeamStatus;
+import model.Equipment;
+import model.RescueCoordinator;
+import model.RescueIncident;
+import model.RescueTeam;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TeamMatcher {
+    public List<RescueTeam> findSuitableTeams(RescueIncident incident, List<RescueTeam> teams) {
+        List<RescueTeam> suitable = new ArrayList<>();
+        if (incident == null || teams == null) return suitable;
+
+        for (RescueTeam team : teams) {
+            if (validateTeamSuitability(incident, team)) {
+                suitable.add(team);
+            }
+        }
+        for (int i = 1; i < suitable.size(); i++) {
+            RescueTeam current = suitable.get(i);
+            int currentSlots = current.getFreeSlots();
+            int j = i - 1;
+
+            while (j >= 0) {
+                RescueTeam previous = suitable.get(j);
+                int previousSlots = previous.getFreeSlots();
+
+                if (previousSlots > currentSlots ||
+                        (previousSlots == currentSlots &&
+                                previous.getTeamId().compareTo(current.getTeamId()) <= 0)) {
+                    break;
+                }
+                suitable.set(j + 1, previous);
+                j--;
+            }
+            suitable.set(j + 1, current);
+        }
+        return suitable;
+    }
 }

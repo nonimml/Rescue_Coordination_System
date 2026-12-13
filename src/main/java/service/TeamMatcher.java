@@ -50,4 +50,11 @@ public class TeamMatcher {
                 && hasRequiredEquipment(incident, team)
                 && hasRequiredSkills(incident, team);
     }
+
+    private boolean handlesAnimal(RescueIncident incident, RescueTeam team) {
+        for (String type : IncidentManager.splitValues(team.getCategories())) {
+            if (type.equalsIgnoreCase(incident.getAnimal().toString())) return true;
+        }
+        return false;
+    }
 }

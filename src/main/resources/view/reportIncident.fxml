@@ -1,67 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller"
-      styleClass="page" spacing="16" prefWidth="820">
-    <Label fx:id="titleLabel" styleClass="heading"/>
-    <GridPane hgap="20" vgap="12" styleClass="panel">
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="820" spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/27.0.1.1" fx:controller="controller.Controller">
+    <Label fx:id="titleLabel" styleClass="heading" />
+    <GridPane hgap="20" styleClass="panel" vgap="12">
         <columnConstraints>
-            <ColumnConstraints percentWidth="50"/>
-            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50" />
+            <ColumnConstraints percentWidth="50" />
         </columnConstraints>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
-            <Label text="Incident ID"/>
-            <TextField fx:id="incidentIdInput" maxWidth="Infinity" promptText="" editable="false"/>
+            <Label text="Incident ID" />
+            <TextField fx:id="incidentIdInput" editable="false" maxWidth="Infinity" promptText="" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
-            <Label text="Condition"/>
+            <Label text="Condition" />
             <ComboBox fx:id="conditionInput" maxWidth="Infinity" promptText="Select condition" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
-            <Label text="Animal type"/>
+            <Label text="Animal type" />
             <ComboBox fx:id="animalTypeInput" maxWidth="Infinity" promptText="Select animal type" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
-            <Label text="Number of animals"/>
+            <Label text="Number of animals" />
             <TextField fx:id="animalCountInput" maxWidth="Infinity" promptText="Enter number" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
-            <Label text="Location"/>
+            <Label text="Location" />
             <TextField fx:id="locationInput" maxWidth="Infinity" promptText="Enter approximate location" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
-            <Label text="Environmental risk"/>
-            <CheckBox fx:id="highRiskInput" maxWidth="Infinity" text="High-risk location" />
+         <children>
+               <Label text="Reporter contact" />
+               <TextField fx:id="reporterContactInput" maxWidth="Infinity" promptText="Phone number" />
+         </children>
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3">
-            <Label text="Immediate danger"/>
+            <Label text="Immediate danger" />
             <ComboBox fx:id="dangerInput" maxWidth="Infinity" promptText="Select Yes or No" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="3">
-            <Label text="Reporter contact"/>
-            <TextField fx:id="reporterContactInput" maxWidth="Infinity" promptText="Phone number" />
+         <children>
+               <Label text="Required skills" />
+               <TextField fx:id="requiredSkills" maxWidth="Infinity" promptText="Optional · separate skills with ;" />
+         </children>
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="4">
-            <Label text="Required equipment"/>
-            <ComboBox fx:id="selectEquipments" maxWidth="Infinity" promptText="Optional · select or type names with ;" editable="true"/>
+            <Label text="Required equipment" />
+            <ComboBox fx:id="selectEquipments" editable="true" maxWidth="Infinity" promptText="Optional · select or type names with ;" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="4">
-            <Label text="Required skills"/>
-            <TextField fx:id="requiredSkills" maxWidth="Infinity" promptText="Optional · separate skills with ;" />
+         <children>
+               <Label text="Assign team" />
+               <ComboBox fx:id="selectTeam" maxWidth="Infinity" promptText="Use Find teams or save as pending" />
+         </children>
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="5">
-            <Label text="Reporter name"/>
+            <Label text="Reporter name" />
             <TextField fx:id="reporterNameInput" maxWidth="Infinity" promptText="Enter reporter name" />
         </VBox>
-        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="5">
-            <Label text="Assign team"/>
-            <ComboBox fx:id="selectTeam" maxWidth="Infinity" promptText="Use Find teams or save as pending" />
-        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
     </GridPane>
-    <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button text="Find teams" onAction="#findTeams" styleClass="secondary"/>
-        <Region HBox.hgrow="ALWAYS"/>
-        <Button text="Cancel" cancelButton="true" styleClass="secondary" onAction="#cancelReport"/>
-        <Button text="Save incident" onAction="#report"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button onAction="#findTeams" styleClass="secondary" text="Find teams" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button cancelButton="true" onAction="#cancelReport" styleClass="secondary" text="Cancel" />
+        <Button onAction="#report" text="Save incident" />
     </HBox>
 </VBox>

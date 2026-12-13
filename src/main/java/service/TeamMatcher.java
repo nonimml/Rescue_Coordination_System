@@ -7,6 +7,7 @@ import model.RescueIncident;
 import model.RescueTeam;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.TreeSet;
 
 public class TeamMatcher {
     public List<RescueTeam> findSuitableTeams(RescueIncident incident, List<RescueTeam> teams) {
@@ -56,5 +57,25 @@ public class TeamMatcher {
             if (type.equalsIgnoreCase(incident.getAnimal().toString())) return true;
         }
         return false;
+    }
+
+    private boolean hasRequiredSkills(RescueIncident incident, RescueTeam team) {
+
+        List<String> requiredSkills = IncidentManager.splitValues(incident.getRequiredSkills());
+
+        for (String required : requiredSkills) {
+            boolean found = false;
+
+            for (String skill : team.getRescueSkills()) {
+                if (skill.equalsIgnoreCase(required)) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                return false;
+            }
+        }
+        return true;
     }
 }

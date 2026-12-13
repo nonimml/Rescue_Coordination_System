@@ -5,13 +5,17 @@ import enums.IncidentStatus;
 import enums.PriorityLevel;
 import exception.InvalidCSVException;
 import exception.InvalidIncidentException;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import enums.TeamStatus;
 import exception.InvalidTeamException;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.layout.StackPane;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.*;
@@ -22,9 +26,10 @@ import java.io.IOException;
 import java.util.*;
 
 public class Controller {
-
-        IncidentManager manager = new IncidentManager();
-        FileManager fileManager = new FileManager();
+        private final ObservableList<RescueTeam> teamObservableList = FXCollections.observableArrayList();
+        private final IncidentManager manager = new IncidentManager();
+        private final FileManager fileManager = new FileManager();
+        private final RescueCoordinator coordinator = new RescueCoordinator(manager);
 
         //Rescue incident screen
         @FXML private TableColumn<?, ?> animalColumn;
@@ -39,17 +44,18 @@ public class Controller {
 
         //Rescue Team Screen
         @FXML private TextField teamCapacityInput;
-        @FXML private TableColumn<RescueTeam, ?> teamCategoriesColumn;
+        @FXML private TableColumn<RescueTeam, String> teamCategoriesColumn;
         @FXML private TextField teamEquipmentInput;
-        @FXML private TableColumn<RescueTeam, ?> teamIdColumn;
+        @FXML private TableColumn<RescueTeam, String> teamIdColumn;
         @FXML private TextField teamMembersInput;
-        @FXML private TableColumn<RescueTeam, ?> teamSkillsColumn;
+        @FXML private TableColumn<RescueTeam, List<String>> teamSkillsColumn;
         @FXML private TextField teamSkillsInput;
-        @FXML private TableColumn<RescueTeam, ?> teamStatusColumn;
+        @FXML private TextField currentWorkload;
+        @FXML private TableColumn<RescueTeam, TeamStatus> teamStatusColumn;
         @FXML private ComboBox<TeamStatus> teamStatusInput;
         @FXML private ComboBox<String> teamAnimalCat;
-        @FXML private TableView<?> teamTable;
-        @FXML private TableColumn<RescueTeam, ?> teamWorkloadColumn;
+        @FXML private TableView<RescueTeam> teamTable;
+        @FXML private TableColumn<RescueTeam, Integer> teamWorkloadColumn;
         //@FXML private VBox teamsView;
 
         //Rescue report Screen
@@ -77,27 +83,66 @@ public class Controller {
         @FXML private ComboBox<String> selectTeam;
         @FXML private ComboBox<String> selectEquipments;
 
+        @FXML
+        public void initialize() {
+                setupTable(incidentTable, "incidentId", "animal", "condition", "location", "score", "level", "status", "teamId");
+                setupTable(teamTable, "teamId", "memberNames", "categories", "skills", "equipmentNames", "status", "load");
+                setupTable(reportTable, "incidentId", "animal", "location", "level", "teamId", "status", "group");
+
+                priorityFilter.getItems().add("All priorities");
+                for (PriorityLevel level : PriorityLevel.values()) priorityFilter.getItems().add(level.name());
+                incidentStatusFilter.getItems().add("All statuses");
+                for (IncidentStatus status : IncidentStatus.values()) incidentStatusFilter.getItems().add(status.name());
+                teamFilter.getItems().add("All teams");
+                for (TeamStatus status : TeamStatus.values()) teamFilter.getItems().add(status.name());
+                reportStatusFilter.getItems().addAll("All incidents", "Pending", "Completed", "Cancelled");
+                priorityFilter.getSelectionModel().selectFirst();
+                incidentStatusFilter.getSelectionModel().selectFirst();
+                teamFilter.getSelectionModel().selectFirst();
+                reportStatusFilter.getSelectionModel().selectFirst();
+                incidentTable.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<RescueIncident>() {
+                        @Override
+                        public void changed(ObservableValue<? extends RescueIncident> value,
+                                            RescueIncident previous, RescueIncident current) {
+                                showSuitableTeams();
+                        }
+                });
+                reload();
+        }
+
+        private <T> void setupTable(TableView<T> table, String... fields) {
+                for (int i = 0; i < fields.length; i++) {
+                        TableColumn<T, ?> column = table.getColumns().get(i);
+                        column.setCellValueFactory(new PropertyValueFactory<>(fields[i]));
+                        column.setSortable(false);
+                }
+                table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        }
+
 
         @FXML
-        private void ViewRescueTeams() throws IOException {
+        private void ViewRescueTeams() throws IOException{
 
                 FXMLLoader loader = new FXMLLoader(
                         getClass().getResource("/view/rescueTeams.fxml")
                 );
 
                 Stage stage = new Stage();
+                loadTeams();
                 stage.setScene(new Scene(loader.load(), 1150, 625));
                 stage.show();
         }
 
         @FXML
-        private void ViewRescueReports() throws IOException {
+        private void ViewRescueReports() throws IOException, InvalidCSVException {
 
                 FXMLLoader loader = new FXMLLoader(
                         getClass().getResource("/view/reports.fxml")
                 );
 
                 Stage stage = new Stage();
+                Controller controller = new Controller();
+                //controller.loadStartupData();
                 stage.setScene(new Scene(loader.load(), 1150, 625));
                 stage.show();
         }
@@ -171,10 +216,10 @@ public class Controller {
 
 
         @FXML private void saveTeam()throws InvalidTeamException {
-
                 if(teamEquipmentInput.getText().isEmpty()||
                         teamMembersInput.getText().isEmpty()||
                         teamSkillsInput.getText().isEmpty()||
+                        currentWorkload.getText().isEmpty()||
                         teamStatusInput.getValue() == null||
                         teamAnimalCat.getValue() == null){
                         System.out.println("Field can't be empty!");
@@ -182,24 +227,26 @@ public class Controller {
                 try {
                         
                         String animalCat = teamAnimalCat.getValue();
-                        String id = generateTeamId(animalCat);
+                        String id = manager.generateTeamId(manager,animalCat);
                         List<String> names = parseLine(teamMembersInput.getText());
                         List<String> skills = parseLine(teamSkillsInput.getText());
                         List<Equipment> equipments = new ArrayList<>();
+                        String equipmentType = String.join("; ", skills);
                         for (String name : parseLine(teamEquipmentInput.getText())) {
-                                String equipmentId = generateID(manager.getEquipments());
-                                Equipment equipment = new Equipment(equipmentId, name.trim(), animalCat);
+                                String equipmentId = manager.generateID(manager.getEquipments());
+                                Equipment equipment = new Equipment(equipmentId, name.trim(), animalCat, equipmentType);
 
                                 equipments.add(equipment);
-                                manager.getEquipments().add(equipment);
+                                manager.addEquipents(equipment);
                         }
                         TeamStatus status = teamStatusInput.getValue();
-                        RescueTeam rt = new RescueTeam(id,names,animalCat,skills,equipments,status,12);
+                        int workload = readInt(currentWorkload.getText());
+                        RescueTeam rt = new RescueTeam(id,names,animalCat,skills,equipments,status,workload);
                         manager.getRescueTeams().add(rt);
                         fileManager.saveRescueTeams(manager);
                         System.out.println("Team saved");
                 }catch (Exception e){
-                        System.out.println("Failed!");
+                        System.out.println("Failed! ");
                 }
         }
 
@@ -211,15 +258,6 @@ public class Controller {
                 teamStatusInput.getSelectionModel().clearSelection();
         }
 
-        private String generateTeamId(String category) {
-                if(category.equalsIgnoreCase("Bird")) return String.format("B%03d",manager.getRescueTeams().size()+1);
-                else if (category.equalsIgnoreCase("Mammal") )return String.format("M%03d",manager.getRescueTeams().size()+1);
-                else return String.format("R%03d",manager.getRescueTeams().size()+1);
-        }
-
-        private String generateID(List<Equipment> eqs){
-                return String.format("E%04d",eqs.size()+1);
-        }
 
         private String generateIncidentId(){
                 return String.format("INC%04d",manager.getIncidents().size()+1);
@@ -260,40 +298,34 @@ public class Controller {
                 return 0;
         }
 
-        @FXML public void initialize(){
-                String[] animalCategories = {"Bird","Mammal","Reptile"};
-                if(teamAnimalCat != null && teamStatusInput != null){
-                        teamAnimalCat.getItems().addAll(animalCategories);
-                        teamStatusInput.getItems().setAll(TeamStatus.values());
+        private void showSuitableTeams(RescueIncident incident) {
+                RescueIncident selectedIncident = incident;
+                selectTeam.setValue(null);
+                selectTeam.getItems().clear();
 
+                for (RescueTeam team : coordinator.findSuitableTeams(incident)) {
+                        selectTeam.getItems().add(team.getTeamId());
                 }
-                if (incidentIdInput != null) {
-                        incidentIdInput.setText(generateIncidentId());
-                        incidentIdInput.setDisable(true);
-                }
-
-                if (animalTypeInput != null) {
-                        animalTypeInput.getItems().setAll(animalCategories);
-                }
-
-                if (conditionInput != null) {
-                        conditionInput.getItems().setAll(AnimalCondition.values());
-                }
-
-                if (dangerInput != null) {
-                        dangerInput.getItems().setAll("Yes", "No");
-                }
-
-                if (incidentStatus != null) {
-                        incidentStatus.getItems().setAll(IncidentStatus.values());
-                }
-                if (selectEquipments != null) {
-                        try {
-                                for (Equipment equipment : fileManager.loadEquipments()) {
-                                        selectEquipments.getItems().add(equipment.getEquipmentName());
-                                }
-                        } catch (IOException e) {
-                        }
+                boolean empty = selectTeam.getItems().isEmpty();
+                if (!empty) {
+                        selectTeam.getSelectionModel().selectFirst();
                 }
         }
+
+
+        public void loadTeams(){
+                teamIdColumn.setCellValueFactory(new PropertyValueFactory<>("teamId"));
+                teamSkillsColumn.setCellValueFactory(new PropertyValueFactory<>("rescueSkills"));
+                teamStatusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+                teamWorkloadColumn.setCellValueFactory(new PropertyValueFactory<>("currentWorkLoad"));
+                teamCategoriesColumn.setCellValueFactory(new PropertyValueFactory<>("Categories"));
+                teamTable.setItems(teamObservableList);
+        }
+
+
+
+        public  void loadStartupData() throws IOException, InvalidCSVException {
+                new FileManager().loadTeams(manager);
+        }
+
 }

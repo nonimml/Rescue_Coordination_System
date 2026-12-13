@@ -1,13 +1,13 @@
 package service;
 import enums.IncidentStatus;
 import enums.TeamStatus;
+import exception.*;
 import model.Equipment;
 import model.RescueCoordinator;
 import model.RescueIncident;
 import model.RescueTeam;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.TreeSet;
 
 public class TeamMatcher {
     public List<RescueTeam> findSuitableTeams(RescueIncident incident, List<RescueTeam> teams) {
@@ -76,6 +76,52 @@ public class TeamMatcher {
                 return false;
             }
         }
+        return true;
+    }
+
+    private boolean hasRequiredEquipment(RescueIncident incident, RescueTeam team) {
+
+        List<String> requiredEquipment =
+                IncidentManager.splitValues(incident.getEquipment());
+
+        for (String required : requiredEquipment) {
+            boolean found = false;
+
+            for (Equipment item : team.getEquipments()) {
+                if (item.getEquipmentName().equalsIgnoreCase(required)) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean assignTeam(RescueIncident incident, RescueTeam team) {
+        if (incident == null || incident.getStatus() != IncidentStatus.PENDING_ASSIGNMENT
+                || incident.getAssignedTeam() != null) {
+            throw new InvalidIncidentException("Select a pending incident.");
+        }
+        if (team == null || team.getStatus() == TeamStatus.UNAVAILABLE || team.getFreeSlots() <= 0) {
+            throw new TeamUnavailableException("Team unavailable or at capacity.");
+        }
+        if (!handlesAnimal(incident, team)) {
+            throw new InvalidTeamException("The team cannot handle this animal.");
+        }
+        if (!hasRequiredEquipment(incident, team)) {
+            throw new MissingEquipmentException("Team lacks required equipment.");
+        }
+        if (!hasRequiredSkills(incident, team)) {
+            throw new MissingSkillException("Team lacks required skills.");
+        }
+
+        incident.assignedTeam(team);
+        incident.setStatus(IncidentStatus.ASSIGNED);
+        team.setCurrentWorkload(team.getCurrentWorkLoad() + 1);
+        team.setStatus(TeamStatus.ASSIGNED);
         return true;
     }
 }

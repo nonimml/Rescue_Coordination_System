@@ -1,152 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="625" prefWidth="1150" stylesheets="@wildcare.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
-  <left>
-    <VBox prefWidth="210" spacing="12" styleClass="sidebar">
-      <padding><Insets bottom="24" left="16" right="16" top="28" /></padding>
-      <Label styleClass="brand" text="WILDCARE" />
-      <Separator />
-      <Button maxWidth="Infinity" onAction="#ViewRescueTeams" styleClass="nav-button" text="Rescue teams" />
-      <Button maxWidth="Infinity" onAction="#ViewRescueReports" styleClass="nav-button" text="Reports" />
-      <Region VBox.vgrow="ALWAYS" />
-    </VBox>
-  </left>
-  <center>
-    <StackPane fx:id="contentArea">
-      <padding><Insets bottom="24" left="28" right="28" top="24" /></padding>
-      <!-- Switch visible/managed in your controller. Only the incident queue starts visible. -->
-      <VBox fx:id="incidentQueueView" prefHeight="593.0" prefWidth="884.0" spacing="20">
-        <HBox alignment="CENTER_LEFT" spacing="12">
-          <VBox spacing="5"><Label styleClass="page-title" text="Incidents" /></VBox>
-          <Region prefHeight="64.0" prefWidth="628.0" HBox.hgrow="ALWAYS" /><Button onAction="#reportNewIncident" styleClass="primary-button" text="+ Report incident" />
-        </HBox>
-        <HBox spacing="16" />
-        <VBox spacing="16" styleClass="card" VBox.vgrow="ALWAYS">
-          <Label prefHeight="37.0" prefWidth="124.0" styleClass="section-title" text="Incident queue" />
-          <HBox spacing="12"><TextField fx:id="incidentSearch" prefHeight="52.0" prefWidth="478.0" promptText="Search incidents…" HBox.hgrow="ALWAYS" /><ComboBox fx:id="priorityFilter" prefWidth="170" promptText="All priorities" /><ComboBox fx:id="incidentStatusFilter" prefWidth="170" promptText="All statuses" /></HBox>
-          <TableView fx:id="incidentTable" prefHeight="356.0" prefWidth="842.0" VBox.vgrow="ALWAYS"><columns>
-            <TableColumn fx:id="incidentIdColumn" prefWidth="100" text="ID" /><TableColumn fx:id="animalColumn" prefWidth="205" text="Animal / condition" /><TableColumn fx:id="locationColumn" prefWidth="205" text="Location" /><TableColumn fx:id="priorityColumn" prefWidth="120" text="Priority" /><TableColumn fx:id="incidentStatusColumn" prefWidth="162.0" text="Status" />
-          </columns><placeholder><Label styleClass="muted" text="No incidents to display" /></placeholder></TableView>
-          <HBox alignment="CENTER_LEFT"><Region prefHeight="31.0" prefWidth="737.0" HBox.hgrow="ALWAYS" /><Button fx:id="viewIncidentButton" styleClass="secondary-button" text="View incident" /></HBox>
-        </VBox>
-      </VBox>
-      <VBox fx:id="newIncidentView" managed="false" spacing="20" visible="false">
-        <Label styleClass="page-title" text="Incidents" />
-        <VBox spacing="16" styleClass="card" VBox.vgrow="ALWAYS">
-          <Label styleClass="section-title" text="New incident" /><Label styleClass="muted" text="Priority and incident ID are generated automatically." />
-          <GridPane hgap="24" vgap="16">
-            <columnConstraints><ColumnConstraints hgrow="ALWAYS" percentWidth="50" /><ColumnConstraints hgrow="ALWAYS" percentWidth="50" /></columnConstraints>
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0"><Label text="Animal type" /><ComboBox fx:id="animalTypeInput" maxWidth="Infinity" promptText="Select animal category" /></VBox>
-            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0"><Label text="Condition" /><ComboBox fx:id="conditionInput" maxWidth="Infinity" promptText="Select condition" /></VBox>
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1"><Label text="Approximate location" /><TextField fx:id="locationInput" promptText="Enter location" /></VBox>
-            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1"><Label text="Number of animals" /><TextField fx:id="animalCountInput" promptText="Enter number" /></VBox>
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="2"><Label text="Immediate danger" /><ComboBox fx:id="dangerInput" maxWidth="Infinity" promptText="Select Yes or No" /></VBox>
-            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="2"><Label text="Environmental risk" /><ComboBox fx:id="riskInput" maxWidth="Infinity" promptText="Select risk level" /></VBox>
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3"><Label text="Special requirements" /><TextArea fx:id="requirementsInput" prefRowCount="2" promptText="Equipment or rescue skills needed" wrapText="true" /></VBox>
-            <VBox spacing="6" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4"><Label text="Reporter contact details" /><TextField fx:id="reporterContactInput" promptText="Name and phone number" /></VBox>
-                  <rowConstraints>
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                  </rowConstraints>
-          </GridPane>
-          <Label fx:id="incidentFormMessage" styleClass="message" text="" wrapText="true" />
-          <Region VBox.vgrow="ALWAYS" /><HBox alignment="CENTER_RIGHT" spacing="12"><Button fx:id="cancelIncidentButton" styleClass="secondary-button" text="Cancel" /><Button fx:id="saveIncidentButton" styleClass="primary-button" text="Save incident" /></HBox>
-        </VBox>
-      </VBox>
-      <VBox fx:id="incidentDetailView" managed="false" spacing="20" visible="false">
-        <HBox alignment="CENTER_LEFT" spacing="12"><Label styleClass="page-title" text="Incident details" /><Region HBox.hgrow="ALWAYS" /><Button fx:id="backToQueueButton" styleClass="secondary-button" text="Back to queue" /></HBox>
-        <HBox spacing="18" VBox.vgrow="ALWAYS">
-          <VBox prefWidth="430" spacing="16" styleClass="card" HBox.hgrow="ALWAYS">
-            <Label fx:id="detailIncidentId" styleClass="section-title" text="" /><Label fx:id="detailPriority" styleClass="priority-value" text="" />
-            <GridPane hgap="20" vgap="18">
-              <Label text="Animal" GridPane.rowIndex="0" /><Label fx:id="detailAnimal" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-              <Label text="Location" GridPane.rowIndex="1" /><Label fx:id="detailLocation" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-              <Label text="Animals involved" GridPane.rowIndex="2" /><Label fx:id="detailAnimalCount" text="" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-              <Label text="Immediate danger" GridPane.rowIndex="3" /><Label fx:id="detailDanger" text="" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-              <Label text="Requirements" GridPane.rowIndex="4" /><Label fx:id="detailRequirements" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-              <Label text="Reporter contact" GridPane.rowIndex="5" /><Label fx:id="detailReporter" text="" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-              <Label text="Priority score" GridPane.rowIndex="6" /><Label fx:id="detailScore" text="" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-              <Label text="Assigned team" GridPane.rowIndex="7" /><Label fx:id="detailAssignedTeam" text="" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                     <columnConstraints>
-                        <ColumnConstraints />
-                        <ColumnConstraints />
-                     </columnConstraints>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
-            </GridPane>
-            <Region VBox.vgrow="ALWAYS" /><Label text="Incident status" /><ComboBox fx:id="updateStatusInput" maxWidth="Infinity" promptText="Select status" /><Button fx:id="saveStatusButton" styleClass="primary-button" text="Save status" />
-          </VBox>
-          <VBox prefWidth="490" spacing="16" styleClass="card" HBox.hgrow="ALWAYS">
-            <Label styleClass="section-title" text="Suitable rescue teams" /><Label styleClass="muted" text="Ranked by compatibility and availability" />
-            <ListView fx:id="matchingTeamsList" VBox.vgrow="ALWAYS" />
-            <Label fx:id="matchingMessage" styleClass="message" text="" wrapText="true" />
-            <HBox alignment="CENTER_RIGHT" spacing="10"><Button fx:id="findTeamsButton" styleClass="secondary-button" text="Find teams" /><Button fx:id="assignTeamButton" styleClass="primary-button" text="Assign team" /></HBox>
-          </VBox>
-        </HBox>
-      </VBox>
-      <VBox fx:id="teamsView" managed="false" spacing="20" visible="false">
-        <HBox alignment="CENTER_LEFT"><VBox spacing="5"><Label styleClass="page-title" text="Rescue teams" /><Label styleClass="muted" text="Manage capabilities, availability and workload." /></VBox><Region HBox.hgrow="ALWAYS" /><Button fx:id="registerTeamButton" styleClass="primary-button" text="+ Register team" /></HBox>
-        <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
-          <Label styleClass="section-title" text="Team directory" />
-          <TableView fx:id="teamTable" VBox.vgrow="ALWAYS"><columns><TableColumn fx:id="teamIdColumn" prefWidth="100" text="Team ID" /><TableColumn fx:id="teamCategoriesColumn" prefWidth="185" text="Animal categories" /><TableColumn fx:id="teamSkillsColumn" prefWidth="260" text="Skills / equipment" /><TableColumn fx:id="teamWorkloadColumn" prefWidth="115" text="Workload" /><TableColumn fx:id="teamStatusColumn" prefWidth="180" text="Status" /></columns><placeholder><Label styleClass="muted" text="No rescue teams to display" /></placeholder></TableView>
-          <Separator /><Label styleClass="section-title" text="Team profile / Registration" />
-          <GridPane hgap="24" vgap="10"><columnConstraints><ColumnConstraints percentWidth="50" /><ColumnConstraints percentWidth="50" /></columnConstraints>
-            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0"><Label text="Team ID" /><TextField fx:id="teamIdInput" promptText="Enter team ID" /></VBox>
-            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0"><Label text="Team members" /><TextField fx:id="teamMembersInput" promptText="Enter member names" /></VBox>
-            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1"><Label text="Animal categories" /><TextField fx:id="teamCategoriesInput" promptText="Enter animal categories" /></VBox>
-            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1"><Label text="Rescue skills" /><TextField fx:id="teamSkillsInput" promptText="Enter rescue skills" /></VBox>
-            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2"><Label text="Available equipment" /><TextField fx:id="teamEquipmentInput" promptText="Enter equipment" /></VBox>
-            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2"><Label text="Current status" /><ComboBox fx:id="teamStatusInput" maxWidth="Infinity" promptText="Select status" /></VBox>
-            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3"><Label text="Maximum simultaneous incidents" /><TextField fx:id="teamCapacityInput" promptText="Enter maximum workload" /></VBox>
-                  <rowConstraints>
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                  </rowConstraints>
-          </GridPane>
-          <HBox alignment="CENTER_RIGHT" spacing="10"><Label fx:id="teamFormMessage" styleClass="message" text="" /><Region HBox.hgrow="ALWAYS" /><Button fx:id="clearTeamButton" styleClass="secondary-button" text="Clear" /><Button fx:id="saveTeamButton" styleClass="primary-button" text="Save team" /></HBox>
-        </VBox>
-      </VBox>
-      <VBox fx:id="reportsView" managed="false" spacing="20" visible="false">
-        <HBox alignment="CENTER_LEFT"><VBox spacing="5"><Label styleClass="page-title" text="Reports" /><Label styleClass="muted" text="Review and generate rescue incident reports." /></VBox><Region HBox.hgrow="ALWAYS" /><Button fx:id="generateReportButton" styleClass="primary-button" text="Generate report" /></HBox>
-        <VBox spacing="16" styleClass="card" VBox.vgrow="ALWAYS">
-          <Label styleClass="section-title" text="Rescue report" /><Label styleClass="muted" text="Completed and pending incidents" />
-          <HBox spacing="12"><ComboBox fx:id="reportFilter" prefWidth="220" promptText="All incidents" /><ComboBox fx:id="reportStatusFilter" prefWidth="220" promptText="Completed / Pending" /></HBox>
-          <TableView fx:id="reportTable" VBox.vgrow="ALWAYS"><columns><TableColumn fx:id="reportIdColumn" prefWidth="130" text="Incident" /><TableColumn fx:id="reportAnimalColumn" prefWidth="170" text="Animal" /><TableColumn fx:id="reportPriorityColumn" prefWidth="140" text="Priority" /><TableColumn fx:id="reportTeamColumn" prefWidth="160" text="Team" /><TableColumn fx:id="reportStatusColumn" prefWidth="240" text="Status" /></columns><placeholder><Label styleClass="muted" text="No report generated" /></placeholder></TableView>
-          <HBox alignment="CENTER_RIGHT"><Label fx:id="reportMessage" styleClass="message" text="" /><Region HBox.hgrow="ALWAYS" /><Button fx:id="exportReportButton" styleClass="primary-button" text="Export report" /></HBox>
-        </VBox>
-      </VBox>
-    </StackPane>
-  </center>
-</BorderPane>
+<VBox xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/27.0.1.1" fx:controller="controller.Controller">
+    <HBox alignment="CENTER_LEFT" spacing="16" styleClass="masthead">
+        <Label styleClass="brand" text="WildCare" />
+        <Label styleClass="subtitle" text="Wildlife rescue coordination" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#reload" styleClass="secondary" text="Reload" />
+    </HBox>
+    <TabPane fx:id="workspace" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <tabs>
+            <Tab text="Incidents">
+                <VBox spacing="16" styleClass="page">
+                    <HBox alignment="CENTER_LEFT" spacing="18">
+                        <Label styleClass="heading" text="Rescue incidents" />
+                        <Label fx:id="incidentSummary" styleClass="summary" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#reportNewIncident" text="+  Report incident" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <TextField fx:id="incidentSearch" onKeyReleased="#displayIncidents" promptText="Search ID, animal, location or team" HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="priorityFilter" onAction="#displayIncidents" prefWidth="168" />
+                        <ComboBox fx:id="incidentStatusFilter" onAction="#displayIncidents" prefWidth="240" />
+                    </HBox>
+                    <TableView fx:id="incidentTable" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No incidents to show" /></placeholder>
+                        <columns>
+                            <TableColumn prefWidth="110" text="Incident ID" />
+                            <TableColumn prefWidth="95" text="Animal" />
+                            <TableColumn prefWidth="130" text="Condition" />
+                            <TableColumn prefWidth="185" text="Location" />
+                            <TableColumn prefWidth="75" text="Score" />
+                            <TableColumn prefWidth="110" text="Priority" />
+                            <TableColumn prefWidth="205" text="Status" />
+                            <TableColumn prefWidth="90" text="Team" />
+                        </columns>
+                    </TableView>
+                    <Label fx:id="incidentDetails" minHeight="38" wrapText="true" />
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <ComboBox fx:id="selectTeam" prefWidth="320" />
+                        <Button fx:id="assignButton" onAction="#assignSelectedTeam" text="Assign team" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="incidentStatus" prefWidth="205" promptText="Choose new status" />
+                        <Button fx:id="updateButton" onAction="#updateStatus" styleClass="secondary" text="Update status" />
+                    </HBox>
+                </VBox>
+            </Tab>
+            <Tab text="Rescue teams">
+                <VBox spacing="16" styleClass="page">
+                    <HBox alignment="CENTER_LEFT" spacing="18">
+                        <Label styleClass="heading" text="Rescue teams" />
+                        <Label fx:id="teamSummary" styleClass="summary" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#editTeam" styleClass="secondary" text="Edit selected" />
+                        <Button onAction="#newTeam" text="+  Register team" />
+                    </HBox>
+                    <ComboBox fx:id="teamFilter" onAction="#displayTeams" prefWidth="195" />
+                    <TableView fx:id="teamTable" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No teams to show" /></placeholder>
+                        <columns>
+                            <TableColumn prefWidth="88" text="Team ID" />
+                            <TableColumn prefWidth="175" text="Members" />
+                            <TableColumn prefWidth="141" text="Categories" />
+                            <TableColumn prefWidth="174" text="Rescue skills" />
+                            <TableColumn prefWidth="183" text="Equipment" />
+                            <TableColumn prefWidth="145" text="Status" />
+                            <TableColumn prefWidth="115" text="Load / max" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Reports">
+                <VBox spacing="16" styleClass="page">
+                    <HBox alignment="CENTER_LEFT" spacing="18">
+                        <Label styleClass="heading" text="Rescue reports" />
+                        <Label fx:id="reportSummary" styleClass="summary" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="generateReportButton" onAction="#generateReport" text="Generate report" />
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="Generated on" />
+                        <ComboBox fx:id="reportFilter" onAction="#displayReports" prefWidth="250" promptText="No saved reports" />
+                        <ComboBox fx:id="reportStatusFilter" onAction="#displayReports" prefWidth="180" />
+                    </HBox>
+                    <TableView fx:id="reportTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn prefWidth="110" text="Incident ID" />
+                            <TableColumn prefWidth="104" text="Animal" />
+                            <TableColumn prefWidth="200" text="Location" />
+                            <TableColumn prefWidth="118" text="Priority" />
+                            <TableColumn prefWidth="100" text="Team ID" />
+                            <TableColumn prefWidth="210" text="Status" />
+                            <TableColumn prefWidth="115" text="Group" />
+                        </columns>
+                    </TableView>
+                    <Label text="Pending includes incidents awaiting assignment, assigned and in progress." />
+                </VBox>
+            </Tab>
+        </tabs>
+    </TabPane>
+    <Label fx:id="message" maxWidth="Infinity" styleClass="footer" wrapText="true" />
+</VBox>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FormController"
+      styleClass="page" spacing="16" prefWidth="820">
+    <Label fx:id="titleLabel" styleClass="heading"/>
+    <GridPane hgap="20" vgap="12" styleClass="panel">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="Incident ID"/>
+            <TextField fx:id="incidentIdInput" maxWidth="Infinity" promptText="" editable="false"/>
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="Condition"/>
+            <ComboBox fx:id="conditionInput" maxWidth="Infinity" promptText="Select condition" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="Animal type"/>
+            <ComboBox fx:id="animalTypeInput" maxWidth="Infinity" promptText="Select animal type" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label text="Number of animals"/>
+            <TextField fx:id="animalCountInput" maxWidth="Infinity" promptText="Enter number" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+            <Label text="Location"/>
+            <TextField fx:id="locationInput" maxWidth="Infinity" promptText="Enter approximate location" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Label text="Environmental risk"/>
+            <CheckBox fx:id="highRiskInput" maxWidth="Infinity" text="High-risk location" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3">
+            <Label text="Immediate danger"/>
+            <ComboBox fx:id="dangerInput" maxWidth="Infinity" promptText="Select Yes or No" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Label text="Reporter contact"/>
+            <TextField fx:id="reporterContactInput" maxWidth="Infinity" promptText="Phone number" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="4">
+            <Label text="Required equipment"/>
+            <ComboBox fx:id="selectEquipments" maxWidth="Infinity" promptText="Optional · select or type names with ;" editable="true"/>
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <Label text="Required skills"/>
+            <TextField fx:id="requiredSkills" maxWidth="Infinity" promptText="Optional · separate skills with ;" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="5">
+            <Label text="Reporter name"/>
+            <TextField fx:id="reporterNameInput" maxWidth="Infinity" promptText="Enter reporter name" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <Label text="Assign team"/>
+            <ComboBox fx:id="selectTeam" maxWidth="Infinity" promptText="Use Find teams or save as pending" />
+        </VBox>
+    </GridPane>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Find teams" onAction="#findTeams" styleClass="secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Cancel" cancelButton="true" styleClass="secondary" onAction="#cancelReport"/>
+        <Button text="Save incident" onAction="#report"/>
+    </HBox>
+</VBox>

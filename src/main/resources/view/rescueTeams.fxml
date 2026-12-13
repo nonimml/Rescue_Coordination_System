@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.FormController"
+      styleClass="page" spacing="16" prefWidth="820">
+    <Label fx:id="titleLabel" styleClass="heading"/>
+    <GridPane hgap="20" vgap="12" styleClass="panel">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="Team members"/>
+            <TextField fx:id="teamMembersInput" maxWidth="Infinity" promptText="Separate names with ;" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="Animal categories"/>
+            <TextField fx:id="teamAnimalCat" maxWidth="Infinity" promptText="Bird; Mammal; Reptile" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="Rescue skills"/>
+            <TextField fx:id="teamSkillsInput" maxWidth="Infinity" promptText="Climbing; First aid" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label text="Equipment"/>
+            <TextField fx:id="teamEquipmentInput" maxWidth="Infinity" promptText="Net; Carrier" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+            <Label text="Maximum simultaneous incidents"/>
+            <TextField fx:id="teamCapacityInput" maxWidth="Infinity" promptText="Enter capacity" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Label text="Current workload"/>
+            <TextField fx:id="currentWorkload" maxWidth="Infinity" promptText="Active incident count" />
+        </VBox>
+        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3">
+            <Label text="Team status"/>
+            <ComboBox fx:id="teamStatusInput" maxWidth="Infinity" promptText="Select status" />
+        </VBox>
+    </GridPane>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel" cancelButton="true" styleClass="secondary" onAction="#cancelReport"/>
+        <Button text="Save team" onAction="#saveTeam"/>
+    </HBox>
+</VBox>

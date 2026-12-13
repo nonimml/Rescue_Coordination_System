@@ -12,10 +12,9 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/27.0.1.1" fx:controller="controller.Controller">
+<VBox xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller">
     <HBox alignment="CENTER_LEFT" spacing="16" styleClass="masthead">
         <Label styleClass="brand" text="WildCare" />
-        <Label styleClass="subtitle" text="Wildlife rescue coordination" />
         <Region HBox.hgrow="ALWAYS" />
         <Button onAction="#reload" styleClass="secondary" text="Reload" />
     </HBox>
@@ -35,7 +34,6 @@
                         <ComboBox fx:id="incidentStatusFilter" onAction="#displayIncidents" prefWidth="240" />
                     </HBox>
                     <TableView fx:id="incidentTable" VBox.vgrow="ALWAYS">
-                        <placeholder><Label text="No incidents to show" /></placeholder>
                         <columns>
                             <TableColumn prefWidth="110" text="Incident ID" />
                             <TableColumn prefWidth="95" text="Animal" />
@@ -68,7 +66,6 @@
                     </HBox>
                     <ComboBox fx:id="teamFilter" onAction="#displayTeams" prefWidth="195" />
                     <TableView fx:id="teamTable" VBox.vgrow="ALWAYS">
-                        <placeholder><Label text="No teams to show" /></placeholder>
                         <columns>
                             <TableColumn prefWidth="88" text="Team ID" />
                             <TableColumn prefWidth="175" text="Members" />
@@ -90,8 +87,6 @@
                         <Button fx:id="generateReportButton" onAction="#generateReport" text="Generate report" />
                     </HBox>
                     <HBox alignment="CENTER_LEFT" spacing="12">
-                        <Label text="Generated on" />
-                        <ComboBox fx:id="reportFilter" onAction="#displayReports" prefWidth="250" promptText="No saved reports" />
                         <ComboBox fx:id="reportStatusFilter" onAction="#displayReports" prefWidth="180" />
                     </HBox>
                     <TableView fx:id="reportTable" VBox.vgrow="ALWAYS">
@@ -105,7 +100,6 @@
                             <TableColumn prefWidth="115" text="Group" />
                         </columns>
                     </TableView>
-                    <Label text="Pending includes incidents awaiting assignment, assigned and in progress." />
                 </VBox>
             </Tab>
         </tabs>

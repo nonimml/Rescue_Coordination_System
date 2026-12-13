@@ -39,4 +39,15 @@ public class TeamMatcher {
         }
         return suitable;
     }
+
+    public boolean validateTeamSuitability(RescueIncident incident, RescueTeam team) {
+        if (incident == null || team == null || incident.getAnimal() == null) {
+            return false;
+        }
+        return team.getStatus() != TeamStatus.UNAVAILABLE
+                && team.getFreeSlots() > 0
+                && handlesAnimal(incident, team)
+                && hasRequiredEquipment(incident, team)
+                && hasRequiredSkills(incident, team);
+    }
 }

@@ -352,6 +352,19 @@ public class Controller {
                 return value;
         }
 
+        @FXML
+        private void assignSelectedTeam() {
+                RescueIncident incident = incidentTable.getSelectionModel().getSelectedItem();
+                RescueTeam team = selectTeam.getValue();
+                if (team == null || incident == null) return;
+                try {
+                        coordinator.assignTeam(incident, team.getTeamId());
+                        saveChanges(team.getTeamId() + " assigned to " + incident.getIncidentId());
+                } catch (RuntimeException e) {
+                        showAlert(e.getMessage());
+                }
+        }
+
 
 
         @FXML

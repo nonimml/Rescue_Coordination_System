@@ -148,6 +148,28 @@ public class Controller {
         }
 
         @FXML
+        private void report() {
+                try {
+                        RescueIncident incident = readIncidentForm();
+                        RescueTeam team = selectTeam.getValue();
+                        manager.reportIncident(incident);
+                        if (team != null) {
+                                try {
+                                        new RescueCoordinator(manager).assignTeam(incident, team.getTeamId());
+                                } catch (RuntimeException e) {
+                                        manager.getIncidents().remove(incident);
+                                        throw e;
+                                }
+                        }
+                        newIncident = incident;
+                        result = incident.getIncidentId() + " saved · " + incident.getStatus();
+                        cancelReport();
+                } catch (RuntimeException e) {
+                        Controller.showAlert(e.getMessage());
+                }
+        }
+
+        @FXML
         private void findTeams() {
                 selectTeam.setValue(null);
                 selectTeam.getItems().clear();
@@ -211,46 +233,6 @@ public class Controller {
                 stage.show();
         }
 
-        @FXML private void report()throws InvalidIncidentException,IOException{
-                if(animalCountInput.getText().isEmpty()||animalTypeInput.getValue() == null||conditionInput.getValue() == null||
-                        dangerInput.getValue() == null||selectEquipments.getValue() == null||
-                        locationInput.getText().isEmpty()||reporterContactInput.getText().isEmpty()||reporterNameInput.getText().isEmpty()
-                ){
-                        System.out.println("Field Can't be empty");
-                        return;
-                }
-                try {
-                        String id = generateIncidentId();
-                        AnimalCondition condition = conditionInput.getValue();
-                        Animal animal = switch (animalTypeInput.getValue()) {
-                                case "Bird"    -> new Bird(condition);
-                                case "Mammal"  -> new Mammal(condition);
-                                case "Reptile" -> new Reptile(condition);
-                                default -> throw new IllegalArgumentException("Unknown animal");
-                        };
-                        String location = locationInput.getText();
-                        int animalCount = readInt(animalCountInput.getText());
-                        boolean isDangered = (dangerInput.getValue().equalsIgnoreCase("Yes")) ? true : false;
-                        String equipments = selectEquipments.getValue();
-                        String reporter = reporterNameInput.getText();
-                        int contact = readContact(reporterContactInput.getText());
-                        IncidentStatus status = incidentStatus.getValue();
-                        PriorityCalculator calculator = new PriorityCalculator();
-                        int score = calculator.calculatePriority(condition, isDangered, animalCount);
-                        PriorityLevel level = calculator.classifyPriority(score);
-                        Reporter reporterDetails = new Reporter(reporter,contact);
-                        RescueIncident incident = new RescueIncident(
-                                id,animal,condition,location,animalCount,isDangered,equipments,reporterDetails,level,status
-                        );
-                        manager.reportIncident(incident);
-                        fileManager.writeIncident(manager);
-                        Stage stage = (Stage) locationInput.getScene().getWindow();
-                        stage.close();
-
-                }catch (InvalidIncidentException e){} catch (InvalidCSVException e) {
-                    throw new RuntimeException(e);
-                }
-        }
 
         @FXML private void cancelReport() {
                 conditionInput.getItems().clear();

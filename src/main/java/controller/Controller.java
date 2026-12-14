@@ -446,6 +446,59 @@ public class Controller {
                 }
         }
 
+        @FXML
+        private void generateReport() {
+                try {
+                        fileManager.saveReport(manager.getIncidents());
+                        message.setText("Report saved to data/reports.csv");
+                        loadReports();
+                } catch (Exception e) {
+                        showAlert(e.getMessage());
+                }
+        }
+
+        private void loadReports() {
+                try {
+                        reports = fileManager.loadReports();
+                        reportFilter.getItems().clear();
+                        for (RescueReport row : reports) {
+                                if (!reportFilter.getItems().contains(row.getGenerated())) {
+                                        reportFilter.getItems().add(row.getGenerated());
+                                }
+                        }
+                        reportStatusFilter.getSelectionModel().selectFirst();
+                        reportFilter.getSelectionModel().selectFirst();
+                        displayReports();
+                } catch (Exception e) {
+                        reports.clear();
+                        reportFilter.getItems().clear();
+                        displayReports();
+                        message.setText("Cannot load reports. " + e.getMessage());
+                }
+        }
+
+        @FXML
+        private void displayReports() {
+                List<RescueReport> rows = new ArrayList<>();
+                int completed = 0;
+                int pending = 0;
+                int cancelled = 0;
+                for (RescueReport report : reports) {
+                        if (!report.getGenerated().equals(reportFilter.getValue())) continue;
+                        if (report.getGroup().equals("Completed")) completed++;
+                        else if (report.getGroup().equals("Pending")) pending++;
+                        else cancelled++;
+                        if (reportStatusFilter.getSelectionModel().getSelectedIndex() <= 0
+                                || report.getGroup().equals(reportStatusFilter.getValue())) {
+                                rows.add(report);
+                        }
+                }
+                reportSummary.setText(completed + " completed     •     " + pending + " pending     •     " + cancelled + " cancelled");
+                reportTable.setItems(FXCollections.observableArrayList(rows));
+        }
+
+
+
 
 
         @FXML
@@ -504,6 +557,13 @@ public class Controller {
                 if (rows.contains(selected)) incidentTable.getSelectionModel().select(selected);
                 else incidentTable.getSelectionModel().selectFirst();
                 showSuitableTeams();
+        }
+
+        public static void showAlert(String message) {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setHeaderText("WildCare");
+                alert.setContentText(message);
+                alert.showAndWait();
         }
 
 }

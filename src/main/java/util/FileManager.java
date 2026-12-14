@@ -40,6 +40,11 @@ public class FileManager {
         }
     }
 
+    private boolean yesNo(String value) {
+        return value.trim().equalsIgnoreCase("yes") || Boolean.parseBoolean(value.trim());
+    }
+
+
     public void loadIncidents(IncidentManager manager)throws InvalidCSVException,IOException {
         try(Scanner FileReader = new Scanner(INCIDENTSFILE)){
             if (FileReader.hasNextLine()) {

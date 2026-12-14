@@ -31,57 +31,44 @@ public class Controller {
         private final FileManager fileManager = new FileManager();
         private final RescueCoordinator coordinator = new RescueCoordinator(manager);
 
-        //Rescue incident screen
-        @FXML private TableColumn<?, ?> animalColumn;
-        @FXML private TextField incidentSearch;
-        @FXML private ComboBox<?> priorityFilter;
-        @FXML private TableView<?> incidentTable;
-        @FXML private ComboBox<?> incidentStatusFilter;
-        @FXML private TableColumn<?, ?> incidentIdColumn;
-        @FXML private TableColumn<?, ?> locationColumn;
-        @FXML private TableColumn<?, ?> priorityColumn;
-        @FXML private TableColumn<?, ?> incidentStatusColumn;
-
-        //Rescue Team Screen
-        @FXML private TextField teamCapacityInput;
-        @FXML private TableColumn<RescueTeam, String> teamCategoriesColumn;
-        @FXML private TextField teamEquipmentInput;
-        @FXML private TableColumn<RescueTeam, String> teamIdColumn;
-        @FXML private TextField teamMembersInput;
-        @FXML private TableColumn<RescueTeam, List<String>> teamSkillsColumn;
-        @FXML private TextField teamSkillsInput;
-        @FXML private TextField currentWorkload;
-        @FXML private TableColumn<RescueTeam, TeamStatus> teamStatusColumn;
-        @FXML private ComboBox<TeamStatus> teamStatusInput;
-        @FXML private ComboBox<String> teamAnimalCat;
-        @FXML private TableView<RescueTeam> teamTable;
-        @FXML private TableColumn<RescueTeam, Integer> teamWorkloadColumn;
-        //@FXML private VBox teamsView;
-
-        //Rescue report Screen
-        @FXML private Button generateReportButton;
-        @FXML private TableColumn<?, ?> reportAnimalColumn;
-        @FXML private ComboBox<?> reportFilter;
-        @FXML private TableColumn<?, ?> reportIdColumn;
-        @FXML private TableColumn<?, ?> reportPriorityColumn;
-        @FXML private TableColumn<?, ?> reportStatusColumn;
-        @FXML private ComboBox<?> reportStatusFilter;
-        @FXML private TableView<?> reportTable;
-        @FXML private TableColumn<?, ?> reportTeamColumn;
-        @FXML private VBox reportsView;
-
-        //report Incident Screen
-        @FXML private TextField animalCountInput;
+        @FXML private Label titleLabel;
+        @FXML private TextField incidentIdInput;
         @FXML private ComboBox<String> animalTypeInput;
         @FXML private ComboBox<AnimalCondition> conditionInput;
-        @FXML private ComboBox<String> dangerInput;
-        @FXML private TextField incidentIdInput;
         @FXML private TextField locationInput;
-        @FXML private TextField reporterContactInput;
-        @FXML private TextField reporterNameInput;
-        @FXML private ComboBox<IncidentStatus> incidentStatus;
-        @FXML private ComboBox<String> selectTeam;
+        @FXML private TextField animalCountInput;
+        @FXML private ComboBox<String> dangerInput;
+        @FXML private CheckBox highRiskInput;
         @FXML private ComboBox<String> selectEquipments;
+        @FXML private TextField requiredSkills;
+        @FXML private TextField reporterNameInput;
+        @FXML private TextField reporterContactInput;
+        @FXML private TextField teamMembersInput;
+        @FXML private TextField teamAnimalCat;
+        @FXML private TextField teamSkillsInput;
+        @FXML private TextField teamEquipmentInput;
+        @FXML private ComboBox<TeamStatus> teamStatusInput;
+        @FXML private TextField teamCapacityInput;
+        @FXML private TextField currentWorkload;
+        @FXML private TabPane workspace;
+        @FXML private Label message;
+        @FXML private Label incidentSummary;
+        @FXML private Label teamSummary;
+        @FXML private Label reportSummary;
+        @FXML private Label incidentDetails;
+        @FXML private TableView<RescueIncident> incidentTable;
+        @FXML private TableView<RescueTeam> teamTable;
+        @FXML private TableView<RescueIncident> reportTable;
+        @FXML private TextField incidentSearch;
+        @FXML private ComboBox<String> priorityFilter;
+        @FXML private ComboBox<String> incidentStatusFilter;
+        @FXML private ComboBox<String> teamFilter;
+        @FXML private ComboBox<String> reportFilter;
+        @FXML private ComboBox<String> reportStatusFilter;
+        @FXML private ComboBox<RescueTeam> selectTeam;
+        @FXML private ComboBox<IncidentStatus> incidentStatus;
+        @FXML private Button assignButton;
+        @FXML private Button updateButton;
 
         @FXML
         public void initialize() {

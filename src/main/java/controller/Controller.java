@@ -249,38 +249,50 @@ public class Controller {
 
 
 
-        @FXML private void saveTeam()throws InvalidTeamException {
-                if(teamEquipmentInput.getText().isEmpty()||
-                        teamMembersInput.getText().isEmpty()||
-                        teamSkillsInput.getText().isEmpty()||
-                        currentWorkload.getText().isEmpty()||
-                        teamStatusInput.getValue() == null||
-                        teamAnimalCat.getValue() == null){
-                        System.out.println("Field can't be empty!");
-                }
+        @FXML private void saveTeam(){
                 try {
-                        
-                        String animalCat = teamAnimalCat.getValue();
-                        String id = manager.generateTeamId(manager,animalCat);
-                        List<String> names = parseLine(teamMembersInput.getText());
-                        List<String> skills = parseLine(teamSkillsInput.getText());
-                        List<Equipment> equipments = new ArrayList<>();
-                        String equipmentType = String.join("; ", skills);
-                        for (String name : parseLine(teamEquipmentInput.getText())) {
-                                String equipmentId = manager.generateID(manager.getEquipments());
-                                Equipment equipment = new Equipment(equipmentId, name.trim(), animalCat, equipmentType);
-
-                                equipments.add(equipment);
-                                manager.addEquipents(equipment);
+                        List<String> members = IncidentManager.splitValues(teamMembersInput.getText());
+                        List<String> skills = IncidentManager.splitValues(teamSkillsInput.getText());
+                        List<String> categories = IncidentManager.splitValues(teamAnimalCat.getText());
+                        if (members.isEmpty() || categories.isEmpty()) {
+                                throw new InvalidTeamException("Enter team members and animal categories.");
+                        }
+                        for (String type : categories) {
+                                if (!type.matches("(?i)Bird|Mammal|Reptile")) {
+                                        throw new InvalidTeamException("Use Bird, Mammal or Reptile.");
+                                }
+                        }
+                        int capacity = readInt(teamCapacityInput, "maximum incidents");
+                        int workload = readInt(currentWorkload, "current workload");
+                        if (capacity < 1 || workload < 0 || workload > capacity) {
+                                throw new InvalidTeamException("Capacity must be positive. Workload must be between 0 and capacity.");
+                        }
+                        if (editing != null && workload < manager.activeCount(editing)) {
+                                throw new InvalidTeamException("Workload must cover all active assignments.");
                         }
                         TeamStatus status = teamStatusInput.getValue();
-                        int workload = readInt(currentWorkload.getText());
-                        RescueTeam rt = new RescueTeam(id,names,animalCat,skills,equipments,status,workload);
-                        manager.getRescueTeams().add(rt);
-                        fileManager.saveRescueTeams(manager);
-                        System.out.println("Team saved");
-                }catch (Exception e){
-                        System.out.println("Failed! ");
+                        if (status == TeamStatus.ASSIGNED && workload == 0) {
+                                throw new InvalidTeamException("An assigned team needs at least one active incident.");
+                        }
+                        if (status == TeamStatus.AVAILABLE && workload > 0) status = TeamStatus.ASSIGNED;
+                        String category = String.join("; ", categories);
+                        String id = manager.generateTeamId(category.toUpperCase(Locale.ROOT));
+                        if (editing != null) id = editing.getTeamId();
+                        List<Equipment> items = manager.equipmentFor(teamEquipmentInput.getText(), category, String.join("; ", skills));
+                        RescueTeam team = new RescueTeam(id, members, category, skills, items, status, capacity, workload);
+                        if (editing == null) {
+                                manager.addTeam(team);
+                        } else {
+                                int index = manager.getRescueTeams().indexOf(editing);
+                                manager.getRescueTeams().set(index, team);
+                                for (RescueIncident incident : manager.getIncidents()) {
+                                        if (incident.getAssignedTeam() == editing) incident.assignedTeam(team);
+                                }
+                        }
+                        result = id + " saved";
+                        cancelReport();
+                } catch (RuntimeException e) {
+                        Controller.showAlert(e.getMessage());
                 }
         }
 

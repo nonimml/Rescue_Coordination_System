@@ -8,6 +8,7 @@ import model.*;
 import service.IncidentManager;
 import service.PriorityCalculator;
 import java.io.*;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -18,11 +19,8 @@ public class FileManager {
     private File REPORTSFILE = new File("data/reports.csv");
     private File EQUIPMENTS = new File("data/equipments.csv");
 
-    public IncidentManager loadStartupData() throws IOException, InvalidCSVException {
-        File dataFolder = INCIDENTSFILE.getParentFile();
-        if (!dataFolder.isDirectory() && !dataFolder.mkdirs()) {
-            throw new IOException("Cannot create the data folder.");
-        }
+    public IncidentManager loadStartupData() throws IOException {
+        Files.createDirectories(INCIDENTSFILE.getParentFile().toPath());
         IncidentManager manager = new IncidentManager();
         manager.getEquipments().addAll(loadEquipments());
         loadTeams(manager);

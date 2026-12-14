@@ -315,18 +315,41 @@ public class Controller {
                 return 0;
         }
 
-        private void showSuitableTeams(RescueIncident incident) {
-                RescueIncident selectedIncident = incident;
+        private void showSuitableTeams() {
+                RescueIncident incident = incidentTable.getSelectionModel().getSelectedItem();
                 selectTeam.setValue(null);
                 selectTeam.getItems().clear();
+                incidentStatus.setValue(null);
+                incidentStatus.getItems().clear();
+                incidentDetails.setText("Select an incident to see its details.");
+                selectTeam.setPromptText("No assignment needed");
+                if (incident != null) {
+                        incidentDetails.setText(incident.getIncidentId() + "   •   Animals: " + incident.getAnimalCount()
+                                + "   •   Danger: " + incident.isImmediateDanger() + "   •   High risk: " + incident.isHighRisk()
+                                + "   •   Equipment: " + display(incident.getEquipment())
+                                + "   •   Skills: " + display(incident.getRequiredSkills())
+                                + "   •   Reporter: " + incident.getReporter());
+                        if (incident.getStatus() == IncidentStatus.PENDING_ASSIGNMENT) {
+                                selectTeam.getItems().setAll(coordinator.findSuitableTeams(incident));
+                                selectTeam.setPromptText("No suitable team available");
+                                selectTeam.getSelectionModel().selectFirst();
+                                incidentStatus.getItems().add(IncidentStatus.CANCELLED);
+                        } else if (incident.isActive()) {
+                                if (incident.getStatus() == IncidentStatus.ASSIGNED) {
+                                        incidentStatus.getItems().add(IncidentStatus.IN_PROGRESS);
+                                }
+                                incidentStatus.getItems().addAll(IncidentStatus.COMPLETED, IncidentStatus.CANCELLED);
+                        }
+                }
+                selectTeam.setDisable(selectTeam.getItems().isEmpty());
+                assignButton.setDisable(selectTeam.getItems().isEmpty());
+                incidentStatus.setDisable(incidentStatus.getItems().isEmpty());
+                updateButton.setDisable(incidentStatus.getItems().isEmpty());
+        }
 
-                for (RescueTeam team : coordinator.findSuitableTeams(incident)) {
-                        selectTeam.getItems().add(team.getTeamId());
-                }
-                boolean empty = selectTeam.getItems().isEmpty();
-                if (!empty) {
-                        selectTeam.getSelectionModel().selectFirst();
-                }
+        private String display(String value) {
+                if (value.isBlank()) return "None";
+                return value;
         }
 
 

@@ -147,6 +147,21 @@ public class Controller {
                 return incident;
         }
 
+        @FXML
+        private void findTeams() {
+                selectTeam.setValue(null);
+                selectTeam.getItems().clear();
+                try {
+                        RescueIncident incident = readIncidentForm();
+                        RescueCoordinator coordinator = new RescueCoordinator(manager);
+                        selectTeam.getItems().setAll(coordinator.findSuitableTeams(incident));
+                        if (selectTeam.getItems().isEmpty()) selectTeam.setPromptText("No match · save as pending");
+                        else selectTeam.setPromptText("Select a team or leave pending");
+                } catch (RuntimeException e) {
+                        Controller.showAlert(e.getMessage());
+                }
+        }
+
         private <T> void setupTable(TableView<T> table, String... fields) {
                 for (int i = 0; i < fields.length; i++) {
                         TableColumn<T, ?> column = table.getColumns().get(i);

@@ -8,6 +8,7 @@ import model.*;
 import service.IncidentManager;
 import service.PriorityCalculator;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +28,16 @@ public class FileManager {
         loadIncidents(manager);
         PriorityCalculator.calculateAll(manager.getIncidents());
         return manager;
+    }
+
+    private List<CSVRecord> read(File file) throws IOException {
+        if (!file.exists()) return new ArrayList<>();
+
+        try (CSVParser parser = CSVParser.parse(file, StandardCharsets.UTF_8, CSVFormat.DEFAULT)) {
+            List<CSVRecord> rows = parser.getRecords();
+            if (!rows.isEmpty()) rows.remove(0); // Skip the header
+            return rows;
+        }
     }
 
     public void loadIncidents(IncidentManager manager)throws InvalidCSVException,IOException {

@@ -357,4 +357,36 @@ public class Controller {
                 displayTeams();
         }
 
+        @FXML
+        private void displayIncidents() {
+                if (manager == null) return;
+                List<RescueIncident> rows = new ArrayList<>();
+                String search = incidentSearch.getText().trim().toLowerCase(Locale.ROOT);
+                int pending = 0;
+                int critical = 0;
+                for (PriorityLevel level : PriorityLevel.values()) {
+                        for (RescueIncident incident : manager.getIncidents()) {
+                                if (incident.getLevel() != level) continue;
+                                if (incident.getStatus() == IncidentStatus.PENDING_ASSIGNMENT) {
+                                        pending++;
+                                        if (level == PriorityLevel.CRITICAL) critical++;
+                                }
+                                String text = incident.getIncidentId() + " " + incident.getAnimal() + " "
+                                        + incident.getLocation() + " " + incident.getTeamId();
+                                if (!text.toLowerCase(Locale.ROOT).contains(search)) continue;
+                                if (priorityFilter.getSelectionModel().getSelectedIndex() > 0
+                                        && !level.name().equals(priorityFilter.getValue())) continue;
+                                if (incidentStatusFilter.getSelectionModel().getSelectedIndex() > 0
+                                        && !incident.getStatus().name().equals(incidentStatusFilter.getValue())) continue;
+                                rows.add(incident);
+                        }
+                }
+                incidentSummary.setText(pending + " awaiting assignment     •     " + critical + " critical pending");
+                RescueIncident selected = incidentTable.getSelectionModel().getSelectedItem();
+                incidentTable.setItems(FXCollections.observableArrayList(rows));
+                if (rows.contains(selected)) incidentTable.getSelectionModel().select(selected);
+                else incidentTable.getSelectionModel().selectFirst();
+                showSuitableTeams();
+        }
+
 }

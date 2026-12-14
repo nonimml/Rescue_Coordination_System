@@ -20,6 +20,46 @@ public class PriorityCalculator {
         this.startIndex = startIndex;
     }
 
+    @Override
+    public void run() {
+        try {
+            // Each thread handles alternate rows.
+            for (int i = startIndex; i < incidents.size(); i += 2) {
+                assess(incidents.get(i));
+            }
+        } catch (RuntimeException e) {
+            error = e;
+        }
+    }
+
+    public static void calculateAll(List<RescueIncident> incidents) {
+        if (incidents.isEmpty()) return;
+
+        PriorityCalculator even = new PriorityCalculator(incidents, 0);
+        PriorityCalculator odd = new PriorityCalculator(incidents, 1);
+        Thread first = new Thread(even);
+        Thread second = new Thread(odd);
+        first.start();
+        second.start();
+
+        try {
+            first.join();
+            second.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Priority calculation interrupted.", e);
+        }
+
+        if (even.error != null) throw even.error;
+        if (odd.error != null) throw odd.error;
+    }
+
+    public void assess(RescueIncident incident) {
+        int score = calculatePriority(incident.getCondition(),
+                incident.isImmediateDanger(), incident.getAnimalCount());
+        incident.setPriority(score, classifyPriority(score));
+    }
+
     public int calculatePriority(AnimalCondition condition, boolean immediateDanger, int animalCount) {
         return assessCondition(condition) + assessDanger(immediateDanger) + assessAnimalCount(animalCount);
     }

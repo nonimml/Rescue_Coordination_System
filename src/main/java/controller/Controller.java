@@ -193,34 +193,6 @@ public class Controller {
                 table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         }
 
-
-        @FXML
-        private void ViewRescueTeams() throws IOException{
-
-                FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/rescueTeams.fxml")
-                );
-
-                Stage stage = new Stage();
-                loadTeams();
-                stage.setScene(new Scene(loader.load(), 1150, 625));
-                stage.show();
-        }
-
-        @FXML
-        private void ViewRescueReports() throws IOException, InvalidCSVException {
-
-                FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/reports.fxml")
-                );
-
-                Stage stage = new Stage();
-                Controller controller = new Controller();
-                //controller.loadStartupData();
-                stage.setScene(new Scene(loader.load(), 1150, 625));
-                stage.show();
-        }
-
         @FXML
         private void reportNewIncident() throws IOException {
 
@@ -235,14 +207,6 @@ public class Controller {
 
 
         @FXML private void cancelReport() {
-                conditionInput.getItems().clear();
-                animalTypeInput.getItems().clear();
-                locationInput.clear();
-                animalCountInput.clear();
-                dangerInput.getItems().clear();
-                selectEquipments.getItems().clear();
-                reporterNameInput.clear();
-                reporterContactInput.clear();
                 Stage stage = (Stage) locationInput.getScene().getWindow();
                 stage.close();
         }

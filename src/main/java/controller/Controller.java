@@ -97,6 +97,36 @@ public class Controller {
                 reload();
         }
 
+        public void prepare(IncidentManager manager, RescueTeam team, String title) {
+                this.manager = manager;
+                editing = team;
+                titleLabel.setText(title);
+                if (incidentIdInput != null) {
+                        incidentIdInput.setText(manager.generateIncidentId());
+                        animalTypeInput.getItems().setAll("Bird", "Mammal", "Reptile");
+                        conditionInput.getItems().setAll(AnimalCondition.values());
+                        dangerInput.getItems().setAll("Yes", "No");
+                        for (Equipment item : manager.getEquipments()) {
+                                String name = item.getEquipmentName();
+                                if (!selectEquipments.getItems().contains(name)) selectEquipments.getItems().add(name);
+                        }
+                        return;
+                }
+                teamStatusInput.getItems().setAll(TeamStatus.values());
+                teamStatusInput.setValue(TeamStatus.AVAILABLE);
+                currentWorkload.setText("0");
+                if (team != null) {
+                        titleLabel.setText(title + " " + team.getTeamId());
+                        teamMembersInput.setText(team.getMemberNames());
+                        teamAnimalCat.setText(team.getCategories());
+                        teamSkillsInput.setText(team.getSkills());
+                        teamEquipmentInput.setText(team.getEquipmentNames());
+                        teamStatusInput.setValue(team.getStatus());
+                        teamCapacityInput.setText(String.valueOf(team.getMaxSimultaneousIncidents()));
+                        currentWorkload.setText(String.valueOf(team.getCurrentWorkLoad()));
+                }
+        }
+
         private <T> void setupTable(TableView<T> table, String... fields) {
                 for (int i = 0; i < fields.length; i++) {
                         TableColumn<T, ?> column = table.getColumns().get(i);

@@ -256,14 +256,6 @@ public class Controller {
                 return result != null;
         }
 
-        @FXML private void clearTeam(){
-                teamEquipmentInput.clear();
-                teamMembersInput.clear();
-                teamSkillsInput.clear();
-                teamAnimalCat.getSelectionModel().clearSelection();
-                teamStatusInput.getSelectionModel().clearSelection();
-        }
-
         private Integer readInt(String value){
                 try {
                         int Number = Integer.parseInt(value);

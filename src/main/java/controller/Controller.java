@@ -259,6 +259,13 @@ public class Controller {
                         Controller.showAlert(e.getMessage());
                 }
         }
+        public RescueIncident getNewIncident() {
+                return newIncident;
+        }
+
+        public boolean isSaved() {
+                return result != null;
+        }
 
         @FXML private void clearTeam(){
                 teamEquipmentInput.clear();

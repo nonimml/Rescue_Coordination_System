@@ -17,6 +17,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.*;
 import service.IncidentManager;
@@ -405,6 +406,44 @@ public class Controller {
                 }
                 teamTable.setItems(FXCollections.observableArrayList(rows));
                 teamSummary.setText(manager.getRescueTeams().size() + " registered     •     " + free + " free slots");
+        }
+
+        @FXML
+        private void editTeam() {
+                RescueTeam team = teamTable.getSelectionModel().getSelectedItem();
+                if (team == null) {
+                        showAlert("Select a rescue team first.");
+                        return;
+                }
+                openForm("rescueTeams", "Edit team", team);
+        }
+
+        private void openForm(String name, String title, RescueTeam team) {
+                try {
+                        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/" + name + ".fxml"));
+                        Scene scene = new Scene(loader.load());
+                        scene.getStylesheets().addAll(workspace.getScene().getStylesheets());
+                        FormController form = loader.getController();
+                        form.prepare(manager, team, title);
+                        Stage stage = new Stage();
+                        stage.initOwner(workspace.getScene().getWindow());
+                        stage.initModality(Modality.WINDOW_MODAL);
+                        stage.setTitle(title);
+                        stage.setScene(scene);
+                        stage.showAndWait();
+                        if (form.isSaved()) {
+                                incidentSearch.clear();
+                                priorityFilter.getSelectionModel().selectFirst();
+                                incidentStatusFilter.getSelectionModel().selectFirst();
+                                teamFilter.getSelectionModel().selectFirst();
+                                if (form.getNewIncident() != null && incidentTable.getItems().contains(form.getNewIncident())) {
+                                        incidentTable.getSelectionModel().select(form.getNewIncident());
+                                        incidentTable.scrollTo(form.getNewIncident());
+                                }
+                        }
+                } catch (Exception e) {
+                        showAlert(e.getMessage());
+                }
         }
 
 

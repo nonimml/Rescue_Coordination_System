@@ -359,16 +359,6 @@ public class Controller {
         }
 
 
-        public void loadTeams(){
-                teamIdColumn.setCellValueFactory(new PropertyValueFactory<>("teamId"));
-                teamSkillsColumn.setCellValueFactory(new PropertyValueFactory<>("rescueSkills"));
-                teamStatusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-                teamWorkloadColumn.setCellValueFactory(new PropertyValueFactory<>("currentWorkLoad"));
-                teamCategoriesColumn.setCellValueFactory(new PropertyValueFactory<>("Categories"));
-                teamTable.setItems(teamObservableList);
-        }
-
-
 
         public  void loadStartupData() throws IOException, InvalidCSVException {
                 new FileManager().loadTeams(manager);

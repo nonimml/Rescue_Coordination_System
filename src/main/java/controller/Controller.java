@@ -411,7 +411,8 @@ public class Controller {
                         FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/" + name + ".fxml"));
                         Scene scene = new Scene(loader.load());
                         scene.getStylesheets().addAll(workspace.getScene().getStylesheets());
-                        FormController form = loader.getController();
+                        Controller form = loader.getController();
+                        form.prepare(manager, team, title);
                         form.prepare(manager, team, title);
                         Stage stage = new Stage();
                         stage.initOwner(workspace.getScene().getWindow());

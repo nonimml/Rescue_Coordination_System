@@ -194,18 +194,6 @@ public class Controller {
                 table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         }
 
-        @FXML
-        private void reportNewIncident() throws IOException {
-
-                FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/view/reportIncident.fxml")
-                );
-
-                Stage stage = new Stage();
-                stage.setScene(new Scene(loader.load(), 1150, 625));
-                stage.show();
-        }
-
 
         @FXML private void cancelReport() {
                 Stage stage = (Stage) locationInput.getScene().getWindow();
@@ -444,6 +432,16 @@ public class Controller {
                 } catch (Exception e) {
                         showAlert(e.getMessage());
                 }
+        }
+
+        @FXML
+        private void reportNewIncident() {
+                openForm("reportIncident", "Report incident", null);
+        }
+
+        @FXML
+        private void newTeam() {
+                openForm("rescueTeams", "Register team", null);
         }
 
         @FXML

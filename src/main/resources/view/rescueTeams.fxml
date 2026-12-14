@@ -1,45 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.Controller"
-      styleClass="page" spacing="16" prefWidth="820">
-    <Label fx:id="titleLabel" styleClass="heading"/>
-    <GridPane hgap="20" vgap="12" styleClass="panel">
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="820" spacing="16" styleClass="page" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/27.0.1.1" fx:controller="controller.Controller">
+    <Label fx:id="titleLabel" styleClass="heading" />
+    <GridPane hgap="20" styleClass="panel" vgap="12">
         <columnConstraints>
-            <ColumnConstraints percentWidth="50"/>
-            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50" />
+            <ColumnConstraints percentWidth="50" />
         </columnConstraints>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
-            <Label text="Team members"/>
+            <Label text="Team members" />
             <TextField fx:id="teamMembersInput" maxWidth="Infinity" promptText="Separate names with ;" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
-            <Label text="Animal categories"/>
-            <TextField fx:id="teamAnimalCat" maxWidth="Infinity" promptText="Bird; Mammal; Reptile" />
+            <Label text="Animal categories" />
+         <ComboBox fx:id="teamAnimalCat" prefHeight="26.0" prefWidth="401.0" promptText="Select animal type" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
-            <Label text="Rescue skills"/>
+            <Label text="Rescue skills" />
             <TextField fx:id="teamSkillsInput" maxWidth="Infinity" promptText="Climbing; First aid" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
-            <Label text="Equipment"/>
-            <TextField fx:id="teamEquipmentInput" maxWidth="Infinity" promptText="Net; Carrier" />
+            <Label text="Equipment" />
+            <TextField fx:id="teamEquipmentInput" maxWidth="Infinity" prefHeight="26.0" prefWidth="380.0" promptText="Net; Carrier" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
-            <Label text="Maximum simultaneous incidents"/>
+            <Label text="Maximum simultaneous incidents" />
             <TextField fx:id="teamCapacityInput" maxWidth="Infinity" promptText="Enter capacity" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
-            <Label text="Current workload"/>
+            <Label text="Current workload" />
             <TextField fx:id="currentWorkload" maxWidth="Infinity" promptText="Active incident count" />
         </VBox>
         <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3">
-            <Label text="Team status"/>
+            <Label text="Team status" />
             <ComboBox fx:id="teamStatusInput" maxWidth="Infinity" promptText="Select status" />
         </VBox>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
     </GridPane>
-    <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button text="Cancel" cancelButton="true" styleClass="secondary" onAction="#cancelReport"/>
-        <Button text="Save team" onAction="#saveTeam"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button cancelButton="true" onAction="#cancelReport" styleClass="secondary" text="Cancel" />
+        <Button onAction="#saveTeam" text="Save team" />
     </HBox>
 </VBox>

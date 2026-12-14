@@ -2,10 +2,11 @@ package util;
 import enums.AnimalCondition;
 import enums.IncidentStatus;
 import enums.PriorityLevel;
+import enums.TeamStatus;
 import exception.InvalidCSVException;
-import exception.InvalidIncidentException;
 import model.*;
 import service.IncidentManager;
+import service.PriorityCalculator;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,44 +18,57 @@ public class FileManager {
     private File REPORTSFILE = new File("data/reports.csv");
     private File EQUIPMENTS = new File("data/equipments.csv");
 
-    public void loadIncidents(IncidentManager manager)throws InvalidCSVException,IOException {
-        Scanner FileReader = new Scanner(INCIDENTSFILE);
-        if (FileReader.hasNextLine()) {
-            FileReader.nextLine();
+    public IncidentManager loadStartupData() throws IOException, InvalidCSVException {
+        File dataFolder = INCIDENTSFILE.getParentFile();
+        if (!dataFolder.isDirectory() && !dataFolder.mkdirs()) {
+            throw new IOException("Cannot create the data folder.");
         }
-        int lineNumber = 1;
-        while (FileReader.hasNextLine()) {
-            String row = FileReader.nextLine();
-            lineNumber++;
+        IncidentManager manager = new IncidentManager();
+        manager.getEquipments().addAll(loadEquipments());
+        loadTeams(manager);
+        loadIncidents(manager);
+        PriorityCalculator.calculateAll(manager.getIncidents());
+        return manager;
+    }
 
-            String[] Fields = row.split(",", -1);
-            if (Fields.length != 10) {
-                throw new InvalidCSVException(
-                        "Invalid CSV format");
+    public void loadIncidents(IncidentManager manager)throws InvalidCSVException,IOException {
+        try(Scanner FileReader = new Scanner(INCIDENTSFILE)){
+            if (FileReader.hasNextLine()) {
+                FileReader.nextLine();
             }
+            int lineNumber = 1;
+            while (FileReader.hasNextLine()) {
+                String row = FileReader.nextLine();
+                lineNumber++;
 
-            String incidentId = Fields[0];
-            String animalType = Fields[1];
-            AnimalCondition condition = AnimalCondition.valueOf(Fields[2]);
-            Animal animal = switch (animalType) {
-                case "Bird" -> new Bird(condition);
-                case "Mammal" -> new Mammal(condition);
-                case "Reptile" -> new Reptile(condition);
-                default -> throw new InvalidCSVException("Unknown animal");
-            };
-            String location = Fields[3];
-            int animalCount = Integer.parseInt(Fields[4]);
-            boolean immediateDanger = Boolean.parseBoolean(Fields[5]);
-            String specialRequirements = Fields[6];
-            String[] values = Fields[7].split(":");
-            Reporter reporter = new Reporter(values[0].trim(),Integer.parseInt(values[1].trim()));
-            PriorityLevel priorityLevel = PriorityLevel.valueOf(Fields[8]);
-            IncidentStatus status = IncidentStatus.valueOf(Fields[9]);
-            RescueIncident incident = new RescueIncident(
-                    incidentId,animal,condition,location,animalCount,immediateDanger,specialRequirements,reporter,priorityLevel,status
-            );
-            manager.getIncidents().add(incident);
+                String[] Fields = row.split(",", -1);
+                if (Fields.length != 10) {
+                    throw new InvalidCSVException(
+                            "Invalid CSV format");
+                }
 
+                String incidentId = Fields[0];
+                String animalType = Fields[1];
+                AnimalCondition condition = AnimalCondition.valueOf(Fields[2]);
+                Animal animal = switch (animalType) {
+                    case "Bird" -> new Bird(condition);
+                    case "Mammal" -> new Mammal(condition);
+                    case "Reptile" -> new Reptile(condition);
+                    default -> throw new InvalidCSVException("Unknown animal");
+                };
+                String location = Fields[3];
+                int animalCount = Integer.parseInt(Fields[4]);
+                boolean immediateDanger = Boolean.parseBoolean(Fields[5]);
+                String specialRequirements = Fields[6];
+                String[] values = Fields[7].split(":");
+                Reporter reporter = new Reporter(values[0].trim(), Integer.parseInt(values[1].trim()));
+                PriorityLevel priorityLevel = PriorityLevel.valueOf(Fields[8]);
+                IncidentStatus status = IncidentStatus.valueOf(Fields[9]);
+                RescueIncident incident = new RescueIncident(
+                        incidentId, animal, condition, location, animalCount, immediateDanger, specialRequirements, reporter, priorityLevel, status
+                );
+                manager.getIncidents().add(incident);
+            }
         }
     }
 
@@ -80,14 +94,30 @@ public class FileManager {
                 String row = reader.nextLine();
                 if (row.isBlank()) continue;
                 String[] fields = row.split(",", -1);
-                if (fields.length != 3) {
-                    throw new IOException("Invalid equipment row: " + row);
+                if (fields.length != 4) {
+                    throw new IOException();
                 }
-                equipments.add(new Equipment(fields[0].trim(), fields[1].trim(), fields[2].trim()
+                equipments.add(new Equipment(
+                        fields[0].trim(), fields[1].trim(), fields[2].trim(), fields[3].trim()
                 ));
             }
         }
         return equipments;
+    }
+
+    private void replaceEquipmentFile(List<Equipment> equipments) throws IOException {
+        try (FileWriter writer = new FileWriter(EQUIPMENTS, false)) {
+            writer.write("Id,Name,Animal Category,Type\n");
+
+            for (Equipment item : equipments) {
+                writer.write(String.join(",",
+                        item.getEquipmentId(),
+                        item.getEquipmentName(),
+                        item.getAnimalCategory(),
+                        item.getType()));
+                writer.write("\n");
+            }
+        }
     }
 
     public void saveRescueTeams(IncidentManager inc)throws InvalidCSVException, IOException {
@@ -96,19 +126,89 @@ public class FileManager {
              FileWriter equipmentWriter = new FileWriter(EQUIPMENTS)) {
 
             teamWriter.write("teamId,members,categories,rescueSkills,"
-                    + "equipments,status,maxCap\n");
+                    + "equipments,status,maxCap,Workload\n");
 
             for (RescueTeam team : inc.getRescueTeams()) {
                 teamWriter.write(team.toString() + "\n");
             }
-
-            equipmentWriter.write("Id,Name,Animal Category\n");
+            equipmentWriter.write("Id,Name,Animal Category,Type\n");
             for (Equipment equipment : inc.getEquipments()) {
-                equipmentWriter.write(equipment.getEquipmentId() + ","
-                        + equipment.getEquipmentName() + ","
-                        + equipment.getAnimalCategory() + "\n");
+                equipmentWriter.write(String.join(",",
+                        equipment.getEquipmentId(),
+                        equipment.getEquipmentName(),
+                        equipment.getAnimalCategory(),
+                        equipment.getType()
+                ) + "\n");
+            }
+        }
+    }
+
+    public void loadTeams(IncidentManager manager) throws IOException, InvalidCSVException {
+        List<RescueTeam> teams = new ArrayList<>();
+        List<Equipment> equipments = new ArrayList<>();
+
+        try (Scanner reader = new Scanner(new FileReader(TEAMSFILE))) {
+            if (!reader.hasNextLine()) {
+                throw new InvalidCSVException("teams.csv is missing its header.");
+            }
+            reader.nextLine(); // Skip the header
+
+            int lineNumber = 1;
+            while (reader.hasNextLine()) {
+                String row = reader.nextLine();
+                lineNumber++;
+                if (row.isBlank()) continue;
+
+                String[] fields = row.split(",", -1);
+                if (fields.length != 8) {
+                    throw new InvalidCSVException("Expected 7 columns at line " + lineNumber);
+                }
+
+                String teamId = fields[0].trim();
+                List<String> members = splitTeamValues(fields[1]);
+                String animalCategory = fields[2].trim();
+                List<String> skills = splitTeamValues(fields[3]);
+                String equipmentType = String.join("; ", skills);
+
+                List<Equipment> teamEquipment = new ArrayList<>();
+                for (String name : splitTeamValues(fields[4])) {
+                    String equipmentId = manager.generateID(equipments);
+                    Equipment item = new Equipment(equipmentId, name, animalCategory, equipmentType);
+                    teamEquipment.add(item);
+                    equipments.add(item);
+                }
+
+                try {
+                    TeamStatus status = TeamStatus.valueOf(fields[5].trim());
+                    int maxincidents = Integer.parseInt(fields[6].trim());
+                    int workload = Integer.parseInt(fields[7].trim());
+                    teams.add(new RescueTeam(teamId, members, animalCategory,
+                            skills, teamEquipment, status,maxincidents,workload));
+                } catch (IllegalArgumentException e) {
+                    throw new InvalidCSVException("Invalid status or workload at line " + lineNumber);
+                }
+            }
+
+        }
+
+        replaceEquipmentFile(equipments);
+
+        manager.getRescueTeams().clear();
+        manager.getRescueTeams().addAll(teams);
+        manager.getEquipments().clear();
+        manager.getEquipments().addAll(equipments);
+    }
+
+    private List<String> splitTeamValues(String field) {
+        List<String> values = new ArrayList<>();
+
+        for (String part : field.split(";")) {
+            String value = part.trim();
+            if (!value.isEmpty()) {
+                values.add(value);
             }
         }
 
+        return values;
     }
 }

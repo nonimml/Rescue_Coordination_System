@@ -365,6 +365,48 @@ public class Controller {
                 }
         }
 
+        @FXML
+        private void updateStatus() {
+                RescueIncident incident = incidentTable.getSelectionModel().getSelectedItem();
+                if (incident == null || incidentStatus.getValue() == null) {
+                        showAlert("Select an incident and a new status.");
+                        return;
+                }
+                try {
+                        coordinator.updateStatus(incident, incidentStatus.getValue());
+                        saveChanges(incident.getIncidentId() + " updated");
+                } catch (RuntimeException e) {
+                        showAlert(e.getMessage());
+                }
+        }
+
+        private void saveChanges(String success) {
+                try {
+                        fileManager.saveData(manager);
+                        refresh();
+                        message.setText(success);
+                } catch (IOException e) {
+                        reload();
+                        showAlert("Could not save changes. " + e.getMessage());
+                }
+        }
+
+        @FXML
+        private void displayTeams() {
+                if (manager == null) return;
+                List<RescueTeam> rows = new ArrayList<>();
+                int free = 0;
+                for (RescueTeam team : manager.getRescueTeams()) {
+                        if (team.getStatus() != TeamStatus.UNAVAILABLE) free += team.getFreeSlots();
+                        if (teamFilter.getSelectionModel().getSelectedIndex() <= 0
+                                || team.getStatus().name().equals(teamFilter.getValue())) {
+                                rows.add(team);
+                        }
+                }
+                teamTable.setItems(FXCollections.observableArrayList(rows));
+                teamSummary.setText(manager.getRescueTeams().size() + " registered     •     " + free + " free slots");
+        }
+
 
 
         @FXML

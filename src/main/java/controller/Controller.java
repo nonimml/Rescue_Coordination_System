@@ -331,8 +331,30 @@ public class Controller {
 
 
 
-        public  void loadStartupData() throws IOException, InvalidCSVException {
-                new FileManager().loadTeams(manager);
+        @FXML
+        private void reload() {
+                try {
+                        manager = fileManager.loadStartupData();
+                        coordinator = new RescueCoordinator(manager);
+                        workspace.setDisable(false);
+                        message.setText("Data loaded");
+                        for (RescueTeam team : manager.getRescueTeams()) {
+                                if (team.getMaxSimultaneousIncidents() == 0) {
+                                        message.setText("Teams with zero capacity cannot receive assignments. Edit them in Rescue teams.");
+                                        break;
+                                }
+                        }
+                        refresh();
+                        loadReports();
+                } catch (Exception e) {
+                        workspace.setDisable(true);
+                        message.setText("Check the data files, then click Reload. " + e.getMessage());
+                }
+        }
+
+        private void refresh() {
+                displayIncidents();
+                displayTeams();
         }
 
 }

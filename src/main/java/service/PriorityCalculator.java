@@ -4,7 +4,21 @@ import enums.AnimalCondition;
 import enums.PriorityLevel;
 import model.RescueIncident;
 
+import java.util.List;
+
 public class PriorityCalculator {
+    private final List<RescueIncident> incidents;
+    private final int startIndex;
+    private RuntimeException error;
+
+    public PriorityCalculator() {
+        this(List.of(), 0);
+    }
+
+    private PriorityCalculator(List<RescueIncident> incidents, int startIndex) {
+        this.incidents = incidents;
+        this.startIndex = startIndex;
+    }
 
     public int calculatePriority(AnimalCondition condition, boolean immediateDanger, int animalCount) {
         return assessCondition(condition) + assessDanger(immediateDanger) + assessAnimalCount(animalCount);

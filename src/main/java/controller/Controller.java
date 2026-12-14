@@ -5,6 +5,7 @@ import enums.IncidentStatus;
 import enums.PriorityLevel;
 import exception.InvalidCSVException;
 import exception.InvalidIncidentException;
+import exception.MissingLocationException;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
@@ -16,7 +17,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.*;
 import service.IncidentManager;
@@ -125,6 +125,26 @@ public class Controller {
                         teamCapacityInput.setText(String.valueOf(team.getMaxSimultaneousIncidents()));
                         currentWorkload.setText(String.valueOf(team.getCurrentWorkLoad()));
                 }
+        }
+
+        private RescueIncident readIncidentForm() {
+                AnimalCondition condition = conditionInput.getValue();
+                if (animalTypeInput.getValue() == null || condition == null || dangerInput.getValue() == null) {
+                        throw new InvalidIncidentException("Select an animal, condition and immediate danger.");
+                }
+                Animal animal = Animal.create(animalTypeInput.getValue(), condition);
+                String location = locationInput.getText().trim();
+                if (location.isEmpty()) throw new MissingLocationException("Enter the incident location.");
+                int count = readInt(animalCountInput, "number of animals");
+                boolean danger = "Yes".equals(dangerInput.getValue());
+                String equipment = selectEquipments.getEditor().getText().trim();
+                Reporter reporter = new Reporter(reporterNameInput.getText().trim(), reporterContactInput.getText().trim());
+                RescueIncident incident = new RescueIncident(incidentIdInput.getText(), animal, condition,
+                        location, count, danger, equipment, reporter, null, IncidentStatus.PENDING_ASSIGNMENT);
+                incident.setRequiredSkills(requiredSkills.getText().trim());
+                incident.setHighRisk(highRiskInput.isSelected());
+                new PriorityCalculator().assess(incident);
+                return incident;
         }
 
         private <T> void setupTable(TableView<T> table, String... fields) {

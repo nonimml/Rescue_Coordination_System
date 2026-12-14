@@ -264,20 +264,6 @@ public class Controller {
                 teamStatusInput.getSelectionModel().clearSelection();
         }
 
-
-        private String generateIncidentId(){
-                return String.format("INC%04d",manager.getIncidents().size()+1);
-        }
-
-        private List<String> parseLine(String input){
-                String characters = "[,.:;'\"|]";
-                String[] rawFiled = input.split(characters,-1);
-                List<String> items = new ArrayList<>();
-                for(String field : rawFiled){
-                        items.add(field);
-                }return items;
-        }
-
         private Integer readInt(String value){
                 try {
                         int Number = Integer.parseInt(value);

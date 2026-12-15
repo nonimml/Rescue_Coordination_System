@@ -392,6 +392,7 @@ public class Controller {
                                 priorityFilter.getSelectionModel().selectFirst();
                                 incidentStatusFilter.getSelectionModel().selectFirst();
                                 teamFilter.getSelectionModel().selectFirst();
+                                saveChanges(form.result);
                                 if (form.getNewIncident() != null && incidentTable.getItems().contains(form.getNewIncident())) {
                                         incidentTable.getSelectionModel().select(form.getNewIncident());
                                         incidentTable.scrollTo(form.getNewIncident());

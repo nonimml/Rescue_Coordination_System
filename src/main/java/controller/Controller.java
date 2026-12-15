@@ -443,7 +443,6 @@ public class Controller {
                 int pending = 0;
                 int cancelled = 0;
                 for (RescueReport report : reports) {
-                        if (!report.getGenerated().equals(reportFilter.getValue())) continue;
                         if (report.getGroup().equals("Completed")) completed++;
                         else if (report.getGroup().equals("Pending")) pending++;
                         else cancelled++;

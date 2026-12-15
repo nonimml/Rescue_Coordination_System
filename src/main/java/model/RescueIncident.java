@@ -3,9 +3,7 @@ package model;
 import enums.AnimalCondition;
 import enums.IncidentStatus;
 import enums.PriorityLevel;
-import javafx.scene.layout.Priority;
 
-import java.util.List;
 
 public class RescueIncident {
     private String incidentId;
@@ -19,6 +17,8 @@ public class RescueIncident {
     private PriorityLevel level;
     private IncidentStatus status;
     private RescueTeam assignedTeam;
+    private String requiredSkills = "";
+    private int score;
 
     public RescueIncident(String incidentId, Animal animal,AnimalCondition condition, String location, int animalCount, boolean immediateDanger,
                           String equipment, Reporter reporter, PriorityLevel level,IncidentStatus status){
@@ -77,6 +77,34 @@ public class RescueIncident {
 
     public RescueTeam getAssignedTeam() {
         return assignedTeam;
+    }
+    public String getRequiredSkills() {
+        return requiredSkills;
+    }
+
+    public void setRequiredSkills(String requiredSkills) {
+        this.requiredSkills = requiredSkills;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setPriority(int score, PriorityLevel level) {
+        this.score = score;
+        this.level = level;
+    }
+
+    public String getTeamId() {
+        if (assignedTeam == null) {
+            return "";
+        }
+        return assignedTeam.getTeamId();
+    }
+
+    public boolean isActive() {
+        return status == IncidentStatus.ASSIGNED ||
+                status == IncidentStatus.IN_PROGRESS;
     }
 
     public void assignedTeam(RescueTeam assignedTeam) {

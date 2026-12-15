@@ -57,7 +57,6 @@ public class Controller {
         @FXML private Label incidentSummary;
         @FXML private Label teamSummary;
         @FXML private Label reportSummary;
-        @FXML private Label incidentDetails;
         @FXML private TableView<RescueIncident> incidentTable;
         @FXML private TableView<RescueTeam> teamTable;
         @FXML private TableView<RescueReport> reportTable;
@@ -277,14 +276,8 @@ public class Controller {
                 selectTeam.getItems().clear();
                 incidentStatus.setValue(null);
                 incidentStatus.getItems().clear();
-                incidentDetails.setText("Select an incident to see its details.");
                 selectTeam.setPromptText("No assignment needed");
                 if (incident != null) {
-                        incidentDetails.setText(incident.getIncidentId() + "   •   Animals: " + incident.getAnimalCount()
-                                + "   •   Danger: " + incident.isImmediateDanger()
-                                + "   •   Equipment: " + display(incident.getEquipment())
-                                + "   •   Skills: " + display(incident.getRequiredSkills())
-                                + "   •   Reporter: " + incident.getReporter());
                         if (incident.getStatus() == IncidentStatus.PENDING_ASSIGNMENT) {
                                 selectTeam.getItems().setAll(coordinator.findSuitableTeams(incident));
                                 selectTeam.setPromptText("No suitable team available");

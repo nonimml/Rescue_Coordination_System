@@ -82,29 +82,37 @@ public class FileManager {
         return items;
     }
 
-
-    public void saveData(IncidentManager inc)throws InvalidCSVException, IOException {
-
-        try (FileWriter teamWriter = new FileWriter(TEAMSFILE);
-             FileWriter equipmentWriter = new FileWriter(EQUIPMENTS)) {
-
-            teamWriter.write("teamId,members,categories,rescueSkills,"
-                    + "equipments,status,maxCap,Workload\n");
-
-            for (RescueTeam team : inc.getRescueTeams()) {
-                teamWriter.write(team.toString() + "\n");
-            }
-            equipmentWriter.write("Id,Name,Animal Category,Type\n");
-            for (Equipment equipment : inc.getEquipments()) {
-                equipmentWriter.write(String.join(",",
-                        equipment.getEquipmentId(),
-                        equipment.getEquipmentName(),
-                        equipment.getAnimalCategory(),
-                        equipment.getType()
-                ) + "\n");
-            }
+    public void saveData(IncidentManager manager) throws IOException {
+        List<String> items = new ArrayList<>();
+        items.add("Id,Name,Animal Category,Type");
+        for (Equipment item : manager.getEquipments()) {
+            items.add(row(item.getEquipmentId(), item.getEquipmentName(),
+                    item.getAnimalCategory(), item.getType()));
         }
+
+        List<String> teams = new ArrayList<>();
+        teams.add("teamId,members,categories,rescueSkills,equipments,status,maxCap,workload");
+        for (RescueTeam team : manager.getRescueTeams()) {
+            teams.add(row(team.getTeamId(), team.getMemberNames(), team.getCategories(),
+                    team.getSkills(), team.getEquipmentNames(), team.getStatus(),
+                    team.getMaxSimultaneousIncidents(), team.getCurrentWorkLoad()));
+        }
+
+        List<String> incidents = new ArrayList<>();
+        incidents.add("incidentId,animalType,condition,location,animalCount,immediateDanger,"
+                + "equipment,reporter,priority,status,teamId,requiredSkills");
+        for (RescueIncident incident : manager.getIncidents()) {
+            incidents.add(row(incident.getIncidentId(), incident.getAnimal(), incident.getCondition(),
+                    incident.getLocation(), incident.getAnimalCount(), incident.isImmediateDanger(),
+                    incident.getEquipment(), incident.getReporter(), incident.getLevel(),
+                    incident.getStatus(), incident.getTeamId(), incident.getRequiredSkills()));
+        }
+
+        writeRows(EQUIPMENTS, items);
+        writeRows(TEAMSFILE, teams);
+        writeRows(INCIDENTSFILE, incidents);
     }
+
 
     public void loadTeams(IncidentManager manager) throws IOException, InvalidCSVException {
         for (String[] fields : readRows(TEAMSFILE, 7, 8)) {

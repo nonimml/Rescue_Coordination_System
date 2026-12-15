@@ -8,8 +8,10 @@ import model.*;
 import service.IncidentManager;
 import service.PriorityCalculator;
 import java.io.*;
-import java.nio.charset.StandardCharsets;
+import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -162,12 +164,77 @@ public class FileManager {
             }
 
         }
-
         replaceEquipmentFile(equipments);
-
         manager.getRescueTeams().clear();
         manager.getRescueTeams().addAll(teams);
         manager.getEquipments().clear();
         manager.getEquipments().addAll(equipments);
     }
+
+    private List<String[]> readRows(Path file, int min, int max) throws IOException, InvalidCSVException {
+        List<String[]> rows = new ArrayList<>();
+        if (!Files.exists(file)) return rows;
+
+        List<String> lines = Files.readAllLines(file);
+        for (int i = 1; i < lines.size(); i++) {
+            String line = lines.get(i);
+            if (line.isBlank()) continue;
+            String[] fields = splitRow(line);
+            if (fields.length < min || fields.length > max) {
+                throw new InvalidCSVException(file + " has invalid columns at line " + (i + 1));
+            }
+            rows.add(fields);
+        }
+        return rows;
+    }
+
+    private String[] splitRow(String line) throws InvalidCSVException {
+        List<String> fields = new ArrayList<>();
+        StringBuilder field = new StringBuilder();
+        boolean quoted = false;
+        for (int i = 0; i < line.length(); i++) {
+            char ch = line.charAt(i);
+            if (ch == '"') {
+                if (quoted && i + 1 < line.length() && line.charAt(i + 1) == '"') {
+                    field.append('"');
+                    i++;
+                } else {
+                    quoted = !quoted;
+                }
+            } else if (ch == ',' && !quoted) {
+                fields.add(field.toString().trim());
+                field.setLength(0);
+            } else {
+                field.append(ch);
+            }
+        }
+        if (quoted) throw new InvalidCSVException("Missing closing quote in CSV row.");
+        fields.add(field.toString().trim());
+        return fields.toArray(new String[0]);
+    }
+
+    private String row(Object... values) {
+        List<String> fields = new ArrayList<>();
+        for (Object value : values) {
+            String text = String.valueOf(value);
+            if (text.contains(",") || text.contains("\"")) {
+                text = "\"" + text.replace("\"", "\"\"") + "\"";
+            }
+            fields.add(text);
+        }
+        return String.join(",", fields);
+    }
+
+    private void writeRows(Path file, List<String> rows) throws IOException {
+        Files.createDirectories(data);
+        Path temp = Files.createTempFile(data, "save-", ".tmp");
+        try {
+            Files.write(temp, rows);
+            Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(temp);
+        }
+    }
+
+
 }

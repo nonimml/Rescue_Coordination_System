@@ -108,6 +108,22 @@ public class IncidentManager {
         return items;
     }
 
+    public void loadTeam(RescueTeam team) {
+        int capacity = team.getMaxSimultaneousIncidents();
+        if (team.getTeamId().isBlank() || findTeam(team.getTeamId()) != null
+                || team.getMembers().isEmpty() || team.getStatus() == null
+                || splitValues(team.getCategories()).isEmpty() || team.getCurrentWorkLoad() < 0
+                || capacity < 0 || (capacity > 0 && team.getCurrentWorkLoad() > capacity)) {
+            throw new InvalidTeamException("Check the team ID, members, category, capacity and workload.");
+        }
+        for (String category : splitValues(team.getCategories())) {
+            if (!category.matches("(?i)Bird|Mammal|Reptile")) {
+                throw new InvalidTeamException("Unknown animal category: " + category);
+            }
+        }
+        teams.add(team);
+    }
+
 
 
 }

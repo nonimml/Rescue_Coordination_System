@@ -219,17 +219,9 @@ public class Controller {
                 try {
                         List<String> members = IncidentManager.splitValues(teamMembersInput.getText());
                         List<String> skills = IncidentManager.splitValues(teamSkillsInput.getText());
-                        if (teamAnimalCat.getValue() == null) {
-                                throw new InvalidTeamException("Select an animal category.");
-                        }
-                        List<String> categories = IncidentManager.splitValues(teamAnimalCat.getValue());
-                        if (members.isEmpty() || categories.isEmpty()) {
-                                throw new InvalidTeamException("Enter team members and animal categories.");
-                        }
-                        for (String type : categories) {
-                                if (!type.matches("(?i)Bird|Mammal|Reptile")) {
-                                        throw new InvalidTeamException("Use Bird, Mammal or Reptile.");
-                                }
+                        String category = teamAnimalCat.getValue();
+                        if (members.isEmpty() || category == null) {
+                                throw new InvalidTeamException("Enter team members and select an animal category.");
                         }
                         int capacity = readInt(teamCapacityInput, "maximum incidents");
                         int workload = readInt(currentWorkload, "current workload");
@@ -244,7 +236,6 @@ public class Controller {
                                 throw new InvalidTeamException("An assigned team needs at least one active incident.");
                         }
                         if (status == TeamStatus.AVAILABLE && workload > 0) status = TeamStatus.ASSIGNED;
-                        String category = String.join("; ", categories);
                         String id = manager.generateTeamId(category.toUpperCase(Locale.ROOT));
                         if (editing != null) id = editing.getTeamId();
                         List<Equipment> items = manager.equipmentFor(teamEquipmentInput.getText(), category, String.join("; ", skills));

@@ -8,7 +8,6 @@ import model.Equipment;
 import model.Reporter;
 import model.RescueIncident;
 import model.RescueTeam;
-import util.FileManager;
 import java.util.*;
 
 public class IncidentManager {
@@ -16,9 +15,6 @@ public class IncidentManager {
     private List<RescueIncident> incidents;
     private List<RescueTeam> rescueTeams;
     private  List<Equipment> equipments;
-    private PriorityCalculator priorityCalculator;
-    private TeamMatcher teamMatcher;
-    private FileManager fileManager;
 
     public IncidentManager() {
 
@@ -152,7 +148,4 @@ public class IncidentManager {
         }
         return count;
     }
-
-
-
 }

@@ -381,7 +381,6 @@ public class Controller {
                         scene.getStylesheets().addAll(workspace.getScene().getStylesheets());
                         Controller form = loader.getController();
                         form.prepare(manager, team, title);
-                        form.prepare(manager, team, title);
                         Stage stage = new Stage();
                         stage.initOwner(workspace.getScene().getWindow());
                         stage.initModality(Modality.WINDOW_MODAL);

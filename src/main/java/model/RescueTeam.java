@@ -112,17 +112,10 @@ public class RescueTeam {
         return currentWorkLoad + " / " + maxSimultaneousIncidents;
     }
 
+
     @Override
     public String toString() {
-        String equipmentData = "";
-        for (int i = 0; i < equipments.size(); i++) {
-            equipmentData += equipments.get(i).getEquipmentName();
-            if (i < equipments.size() - 1) {
-                equipmentData += ";";
-            }
-        }
-        return teamId + "," +String.join(";", members) + "," +String.join(";", Categories) + "," +String.join(";", rescueSkills) + "," +
-                equipmentData + "," + status + "," + maxSimultaneousIncidents + "," + currentWorkLoad;
+        return teamId + " - " + getFreeSlots() + " free slots";
     }
 
 

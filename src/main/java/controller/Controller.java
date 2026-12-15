@@ -54,9 +54,6 @@ public class Controller {
         @FXML private TextField teamCapacityInput;
         @FXML private TextField currentWorkload;
         @FXML private TabPane workspace;
-        @FXML private Label incidentSummary;
-        @FXML private Label teamSummary;
-        @FXML private Label reportSummary;
         @FXML private TableView<RescueIncident> incidentTable;
         @FXML private TableView<RescueTeam> teamTable;
         @FXML private TableView<RescueReport> reportTable;
@@ -352,7 +349,6 @@ public class Controller {
                         }
                 }
                 teamTable.setItems(FXCollections.observableArrayList(rows));
-                teamSummary.setText(manager.getRescueTeams().size() + " registered     •     " + free + " free slots");
         }
 
         @FXML
@@ -440,7 +436,6 @@ public class Controller {
                                 rows.add(report);
                         }
                 }
-                reportSummary.setText(completed + " completed     •     " + pending + " pending     •     " + cancelled + " cancelled");
                 reportTable.setItems(FXCollections.observableArrayList(rows));
         }
 
@@ -495,7 +490,6 @@ public class Controller {
                                 rows.add(incident);
                         }
                 }
-                incidentSummary.setText(pending + " awaiting assignment     •     " + critical + " critical pending");
                 RescueIncident selected = incidentTable.getSelectionModel().getSelectedItem();
                 incidentTable.setItems(FXCollections.observableArrayList(rows));
                 if (rows.contains(selected)) incidentTable.getSelectionModel().select(selected);

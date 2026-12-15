@@ -73,4 +73,31 @@ public class IncidentManager {
         return values;
     }
 
+    public List<Equipment> equipmentFor(String names, String categories, String skills) {
+        List<Equipment> items = new ArrayList<>();
+        for (String name : splitValues(names)) {
+            Equipment found = null;
+            for (Equipment item : equipments) {
+                if (name.equalsIgnoreCase(item.getEquipmentName())
+                        && categories.equalsIgnoreCase(item.getAnimalCategory())) {
+                    found = item;
+                    break;
+                }
+            }
+            if (found == null) {
+                Set<String> ids = new HashSet<>();
+                for (Equipment item : equipments) ids.add(item.getEquipmentId());
+                int number = equipments.size() + 1;
+                String id;
+                do {
+                    id = String.format(Locale.ROOT, "E%04d", number++);
+                } while (ids.contains(id));
+                found = new Equipment(id, name, categories, skills);
+                equipments.add(found);
+            }
+            items.add(found);
+        }
+        return items;
+    }
+
 }

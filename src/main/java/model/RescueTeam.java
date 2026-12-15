@@ -83,7 +83,33 @@ public class RescueTeam {
     }
 
     public int getFreeSlots() {
-        return maxSimultaneousIncidents - currentWorkLoad;
+        return Math.max(0, maxSimultaneousIncidents - currentWorkLoad);
+    }
+
+    public String getMemberNames() {
+        return String.join("; ", members);
+    }
+
+    public String getSkills() {
+        return String.join("; ", rescueSkills);
+    }
+
+    public String getEquipmentNames() {
+        String names = "";
+
+        for (int i = 0; i < equipments.size(); i++) {
+            names += equipments.get(i).getEquipmentName();
+
+            if (i < equipments.size() - 1) {
+                names += "; ";
+            }
+        }
+
+        return names;
+    }
+
+    public String getLoad() {
+        return currentWorkLoad + " / " + maxSimultaneousIncidents;
     }
 
     @Override

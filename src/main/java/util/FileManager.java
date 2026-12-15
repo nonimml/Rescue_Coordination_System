@@ -214,6 +214,46 @@ public class FileManager {
         return new Reporter(name, phone);
     }
 
+    public void saveReport(List<RescueIncident> incidents) throws IOException {
+        List<String> rows = new ArrayList<>();
+        rows.add("incidentId,animal,location,teamId,priority,status,group");
+        for (RescueIncident incident : incidents) {
+            RescueReport report = new RescueReport(incident.getIncidentId(),
+                    incident.getAnimal().toString(), incident.getLocation(), incident.getTeamId(),
+                    incident.getLevel(), incident.getStatus());
+            rows.add(row(report.getIncidentId(), report.getAnimal(), report.getLocation(),
+                    report.getTeamId(), report.getLevel(), report.getStatus(), report.getGroup()));
+        }
+        if (Files.exists(REPORTSFILE)) {
+            List<String> old = Files.readAllLines(REPORTSFILE);
+            if (!old.isEmpty() && old.get(0).startsWith("generated,")) {
+                Files.copy(REPORTSFILE, data.resolve("reports-legacy.csv"));
+            }
+        }
+        writeRows(REPORTSFILE, rows);
+    }
+
+    public List<RescueReport> loadReports() throws IOException, InvalidCSVException {
+        List<RescueReport> reports = new ArrayList<>();
+        String firstBatch = null;
+        for (String[] fields : readRows(REPORTSFILE, 7, 8)) {
+            int start = 0;
+            if (fields.length == 8) {
+                if (firstBatch == null) firstBatch = fields[0];
+                if (!fields[0].equals(firstBatch)) break;
+                start = 1;
+            }
+            try {
+                PriorityLevel level = PriorityLevel.valueOf(fields[start + 4]);
+                IncidentStatus status = IncidentStatus.valueOf(fields[start + 5]);
+                reports.add(new RescueReport(fields[start], fields[start + 1],
+                        fields[start + 2], fields[start + 3], level, status));
+            } catch (IllegalArgumentException e) {
+                throw new InvalidCSVException("Check report for incident " + fields[start]);
+            }
+        }
+        return reports;
+    }
 
 
 

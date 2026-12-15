@@ -1,5 +1,6 @@
 package service;
 
+import exception.InvalidTeamException;
 import model.Equipment;
 import model.RescueIncident;
 import model.RescueTeam;
@@ -24,6 +25,13 @@ public class IncidentManager {
 
     public void reportIncident(RescueIncident incident){
         incidents.add(incident);
+    }
+
+    public void addTeam(RescueTeam team) {
+        if (team.getMaxSimultaneousIncidents() < 1) {
+            throw new InvalidTeamException("Enter a positive maximum capacity.");
+        }
+        loadTeam(team);
     }
 
     public List<RescueIncident> getIncidents(){
@@ -99,5 +107,7 @@ public class IncidentManager {
         }
         return items;
     }
+
+
 
 }

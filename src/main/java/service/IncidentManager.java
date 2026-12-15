@@ -27,10 +27,6 @@ public class IncidentManager {
         this.equipments = new ArrayList<>();
     }
 
-    public void reportIncident(RescueIncident incident){
-        incidents.add(incident);
-    }
-
     public void addTeam(RescueTeam team) {
         if (team.getMaxSimultaneousIncidents() < 1) {
             throw new InvalidTeamException("Enter a positive maximum capacity.");
@@ -51,7 +47,7 @@ public class IncidentManager {
     }
 
     public RescueTeam findTeam(String id) {
-        for (RescueTeam team : teams) {
+        for (RescueTeam team : rescueTeams) {
             if (team.getTeamId().equalsIgnoreCase(id)) return team;
         }
         return null;
@@ -125,7 +121,7 @@ public class IncidentManager {
                 throw new InvalidTeamException("Unknown animal category: " + category);
             }
         }
-        teams.add(team);
+        rescueTeams.add(team);
     }
 
     public void reportIncident(RescueIncident incident) {

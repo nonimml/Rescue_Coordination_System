@@ -3,7 +3,6 @@ package controller;
 import enums.AnimalCondition;
 import enums.IncidentStatus;
 import enums.PriorityLevel;
-import exception.InvalidCSVException;
 import exception.InvalidIncidentException;
 import exception.MissingLocationException;
 import javafx.beans.value.ChangeListener;
@@ -28,9 +27,13 @@ import java.util.*;
 
 public class Controller {
         private final ObservableList<RescueTeam> teamObservableList = FXCollections.observableArrayList();
-        private final IncidentManager manager = new IncidentManager();
         private final FileManager fileManager = new FileManager();
-        private final RescueCoordinator coordinator = new RescueCoordinator(manager);
+        private IncidentManager manager;
+        private RescueCoordinator coordinator;
+        private List<RescueReport> reports = new ArrayList<>();
+        private RescueTeam editing;
+        private RescueIncident newIncident;
+        private String result;
 
         @FXML private Label titleLabel;
         @FXML private TextField incidentIdInput;
@@ -39,7 +42,6 @@ public class Controller {
         @FXML private TextField locationInput;
         @FXML private TextField animalCountInput;
         @FXML private ComboBox<String> dangerInput;
-        @FXML private CheckBox highRiskInput;
         @FXML private ComboBox<String> selectEquipments;
         @FXML private TextField requiredSkills;
         @FXML private TextField reporterNameInput;
@@ -265,19 +267,6 @@ public class Controller {
                         System.out.println("Enter Number");
                 } catch (Exception e) {
                         System.out.println("Enter a numerical value not a String");
-                }
-                return 0;
-        }
-
-        private Integer readContact(String value){
-                try {
-                    int contactNumber = Integer.parseInt(value);
-                    if(value.length() == 10){
-                            return contactNumber;
-                    }
-                    System.out.println("Contact Invalid");
-                }catch (Exception e){
-                        System.out.println("Contact not valid! example : 0706510392");
                 }
                 return 0;
         }

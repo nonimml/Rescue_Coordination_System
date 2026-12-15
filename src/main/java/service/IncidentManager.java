@@ -34,7 +34,16 @@ public class IncidentManager {
         return rescueTeams;
     }
 
-    public List<Equipment> getEquipments(){return equipments;}
+    public List<Equipment> getEquipments(){
+        return equipments;
+    }
+
+    public RescueTeam findTeam(String id) {
+        for (RescueTeam team : teams) {
+            if (team.getTeamId().equalsIgnoreCase(id)) return team;
+        }
+        return null;
+    }
 
     public String generateIncidentId() {
         int largest = 0;

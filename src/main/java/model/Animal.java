@@ -17,7 +17,7 @@ public abstract class Animal {
         this.condition = condition;
     }
 
-    public  Animal create(String type, AnimalCondition condition) {
+    public static Animal create(String type, AnimalCondition condition) {
         if ("Bird".equalsIgnoreCase(type)) return new Bird(condition);
         if ("Mammal".equalsIgnoreCase(type)) return new Mammal(condition);
         if ("Reptile".equalsIgnoreCase(type)) return new Reptile(condition);

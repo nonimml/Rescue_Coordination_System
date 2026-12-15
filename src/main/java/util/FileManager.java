@@ -21,8 +21,8 @@ public class FileManager {
     private final Path data = Path.of("data");
     private final Path INCIDENTSFILE = data.resolve("incidents.csv");
     private final Path TEAMSFILE = data.resolve("teams.csv");
-    private final Path REPORTSFILE = data.resolve("equipments.csv");
-    private final Path EQUIPMENTS = data.resolve("reports.csv");
+    private final Path EQUIPMENTS = data.resolve("equipments.csv");
+    private final Path REPORTSFILE = data.resolve("reports.csv");
 
 
     public IncidentManager loadStartupData() throws IOException, InvalidCSVException {

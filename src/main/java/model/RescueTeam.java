@@ -1,6 +1,7 @@
 package model;
 
 import enums.TeamStatus;
+import service.IncidentManager;
 
 import java.util.List;
 
@@ -11,21 +12,34 @@ public class RescueTeam {
     private List<String> rescueSkills;
     private List<Equipment> equipments;
     private TeamStatus status;
+    private  int maxSimultaneousIncidents;
     private int currentWorkLoad;
 
-    public RescueTeam(String teamId,List<String> members,String Categories,
-                      List<String> rescueSkills,
-                      List<Equipment> equipments,
+    public RescueTeam(String teamId, List<String> members, String categories,
+                      List<String> rescueSkills, List<Equipment> equipments,
+                      TeamStatus status, int maxSimultaneousIncidents,
+                      int currentWorkLoad){
+        this.teamId = teamId;
+        this.members = members;
+        this.Categories = categories;
+        this.rescueSkills = rescueSkills;
+        this.equipments = equipments;
+        this.setStatus(status);
+        this.setCurrentWorkload(currentWorkLoad);
+        this.maxSimultaneousIncidents = maxSimultaneousIncidents;
+    }
+
+    public RescueTeam(String teamId, List<String> members, String categories,
+                      List<String> rescueSkills, List<Equipment> equipments,
                       TeamStatus status,
                       int currentWorkLoad){
         this.teamId = teamId;
         this.members = members;
-        this.Categories = Categories;
+        this.Categories = categories;
         this.rescueSkills = rescueSkills;
         this.equipments = equipments;
         this.setStatus(status);
-        this.currentWorkLoad = currentWorkLoad;
-
+        this.setCurrentWorkload(currentWorkLoad);
     }
 
     public String getTeamId() {
@@ -60,6 +74,18 @@ public class RescueTeam {
         this.status = status;
     }
 
+    public int getMaxSimultaneousIncidents() {
+        return maxSimultaneousIncidents;
+    }
+
+    public void setCurrentWorkload(int workload) {
+        this.currentWorkLoad = workload;
+    }
+
+    public int getFreeSlots() {
+        return maxSimultaneousIncidents - currentWorkLoad;
+    }
+
     @Override
     public String toString() {
         String equipmentData = "";
@@ -70,9 +96,7 @@ public class RescueTeam {
             }
         }
         return teamId + "," +String.join(";", members) + "," +String.join(";", Categories) + "," +String.join(";", rescueSkills) + "," +
-                equipmentData + "," +
-                status + "," +
-                currentWorkLoad;
+                equipmentData + "," + status + "," + maxSimultaneousIncidents + "," + currentWorkLoad;
     }
 
 

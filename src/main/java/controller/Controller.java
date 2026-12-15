@@ -199,9 +199,13 @@ public class Controller {
 
 
         @FXML private void cancelReport() {
-                Stage stage = (Stage) locationInput.getScene().getWindow();
-                stage.close();
+                if (incidentIdInput != null) {
+                        incidentIdInput.getScene().getWindow().hide();
+                } else {
+                        teamMembersInput.getScene().getWindow().hide();
+                }
         }
+
 
 
 

@@ -1,7 +1,11 @@
 package service;
 
+import exception.DuplicateIncidentIdException;
+import exception.InvalidIncidentException;
 import exception.InvalidTeamException;
+import exception.MissingLocationException;
 import model.Equipment;
+import model.Reporter;
 import model.RescueIncident;
 import model.RescueTeam;
 import util.FileManager;
@@ -122,6 +126,35 @@ public class IncidentManager {
             }
         }
         teams.add(team);
+    }
+
+    public void reportIncident(RescueIncident incident) {
+        String id = incident.getIncidentId();
+        if (id.isBlank()) throw new InvalidIncidentException("Missing incident ID.");
+        for (RescueIncident saved : incidents) {
+            if (saved.getIncidentId().equalsIgnoreCase(id)) {
+                throw new DuplicateIncidentIdException("Duplicate incident ID " + id);
+            }
+        }
+        if (incident.getLocation().isBlank()) {
+            throw new MissingLocationException("Enter the incident location.");
+        }
+        if (incident.getAnimalCount() < 1 || incident.getCondition() == null) {
+            throw new InvalidIncidentException("Select a condition and enter a positive animal count.");
+        }
+        Reporter reporter = incident.getReporter();
+        if (reporter.getName().isBlank() || !reporter.getMobileNumber().matches("\\+?[0-9]{9,15}")) {
+            throw new InvalidIncidentException("Enter a reporter name and a valid phone number.");
+        }
+        incidents.add(incident);
+    }
+
+    public int activeCount(RescueTeam team) {
+        int count = 0;
+        for (RescueIncident incident : incidents) {
+            if (incident.getAssignedTeam() == team && incident.isActive()) count++;
+        }
+        return count;
     }
 
 

@@ -36,5 +36,24 @@ public class IncidentManager {
 
     public List<Equipment> getEquipments(){return equipments;}
 
+    public String generateIncidentId() {
+        int largest = 0;
+        for (RescueIncident incident : incidents) {
+            String id = incident.getIncidentId();
+            if (id.matches("(?i)INC[0-9]+")) {
+                largest = Math.max(largest, Integer.parseInt(id.substring(3)));
+            }
+        }
+        return String.format(Locale.ROOT, "INC%04d", Math.incrementExact(largest));
+    }
+
+    public String generateTeamId(String category) {
+        int number = rescueTeams.size() + 1;
+        String id;
+        do {
+            id = String.format(Locale.ROOT, "%s%03d", category.substring(0, 1), number++);
+        } while (findTeam(id) != null);
+        return id;
+    }
 
 }

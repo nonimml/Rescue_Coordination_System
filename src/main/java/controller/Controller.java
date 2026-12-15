@@ -54,7 +54,6 @@ public class Controller {
         @FXML private TextField teamCapacityInput;
         @FXML private TextField currentWorkload;
         @FXML private TabPane workspace;
-        @FXML private Label message;
         @FXML private Label incidentSummary;
         @FXML private Label teamSummary;
         @FXML private Label reportSummary;
@@ -341,7 +340,6 @@ public class Controller {
                 try {
                         fileManager.saveData(manager);
                         refresh();
-                        message.setText(success);
                 } catch (IOException e) {
                         reload();
                         showAlert("Could not save changes. " + e.getMessage());
@@ -417,7 +415,6 @@ public class Controller {
         private void generateReport() {
                 try {
                         fileManager.saveReport(manager.getIncidents());
-                        message.setText("Report saved to data/reports.csv");
                         loadReports();
                 } catch (Exception e) {
                         showAlert(e.getMessage());
@@ -430,7 +427,6 @@ public class Controller {
                         reportStatusFilter.getSelectionModel().selectFirst();
                 } catch (Exception e) {
                         reports.clear();
-                        message.setText("Cannot load reports. " + e.getMessage());
                 }
                 displayReports();
         }
@@ -465,10 +461,8 @@ public class Controller {
                         manager = fileManager.loadStartupData();
                         coordinator = new RescueCoordinator(manager);
                         workspace.setDisable(false);
-                        message.setText("Data loaded");
                         for (RescueTeam team : manager.getRescueTeams()) {
                                 if (team.getMaxSimultaneousIncidents() == 0) {
-                                        message.setText("Teams with zero capacity cannot receive assignments. Edit them in Rescue teams.");
                                         break;
                                 }
                         }
@@ -476,7 +470,6 @@ public class Controller {
                         loadReports();
                 } catch (Exception e) {
                         workspace.setDisable(true);
-                        message.setText("Check the data files, then click Reload. " + e.getMessage());
                 }
         }
 

@@ -139,12 +139,14 @@ public class Controller {
                 if (location.isEmpty()) throw new MissingLocationException("Enter the incident location.");
                 int count = readInt(animalCountInput, "number of animals");
                 boolean danger = "Yes".equals(dangerInput.getValue());
-                String equipment = selectEquipments.getEditor().getText().trim();
+                String equipment = selectEquipments.getValue();
+                if (selectEquipments.isEditable()) equipment = selectEquipments.getEditor().getText();
+                if (equipment == null) equipment = "";
+                equipment = equipment.trim();
                 Reporter reporter = new Reporter(reporterNameInput.getText().trim(), reporterContactInput.getText().trim());
                 RescueIncident incident = new RescueIncident(incidentIdInput.getText(), animal, condition,
                         location, count, danger, equipment, reporter, null, IncidentStatus.PENDING_ASSIGNMENT);
                 incident.setRequiredSkills(requiredSkills.getText().trim());
-                incident.setHighRisk(highRiskInput.isSelected());
                 new PriorityCalculator().assess(incident);
                 return incident;
         }

@@ -36,46 +36,41 @@ public class FileManager {
     }
 
 
-    public void loadIncidents(IncidentManager manager)throws InvalidCSVException,IOException {
-        try(Scanner FileReader = new Scanner(INCIDENTSFILE)){
-            if (FileReader.hasNextLine()) {
-                FileReader.nextLine();
-            }
-            int lineNumber = 1;
-            while (FileReader.hasNextLine()) {
-                String row = FileReader.nextLine();
-                lineNumber++;
+    public void loadIncidents(IncidentManager manager) throws IOException, InvalidCSVException {
+        for (String[] fields : readRows(INCIDENTSFILE, 10, 14)) {
+            try {
+                AnimalCondition condition = AnimalCondition.valueOf(fields[2]);
+                Animal animal = Animal.create(fields[1], condition);
+                int count = Integer.parseInt(fields[4]);
+                boolean danger = readDanger(fields[5]);
+                Reporter reporter = readReporter(fields[7]);
+                PriorityLevel level = PriorityLevel.valueOf(fields[8]);
+                IncidentStatus status = IncidentStatus.valueOf(fields[9]);
+                RescueIncident incident = new RescueIncident(fields[0], animal, condition,
+                        fields[3], count, danger, fields[6], reporter, level, status);
 
-                String[] Fields = row.split(",", -1);
-                if (Fields.length != 10) {
-                    throw new InvalidCSVException(
-                            "Invalid CSV format");
+                if (fields.length > 10 && !fields[10].isEmpty()) {
+                    RescueTeam team = manager.findTeam(fields[10]);
+                    if (team == null) throw new IllegalArgumentException("Unknown team " + fields[10]);
+                    incident.assignedTeam(team);
+                } else if (incident.isActive()) {
+                    incident.setStatus(IncidentStatus.PENDING_ASSIGNMENT);
                 }
-
-                String incidentId = Fields[0];
-                String animalType = Fields[1];
-                AnimalCondition condition = AnimalCondition.valueOf(Fields[2]);
-                Animal animal = switch (animalType) {
-                    case "Bird" -> new Bird(condition);
-                    case "Mammal" -> new Mammal(condition);
-                    case "Reptile" -> new Reptile(condition);
-                    default -> throw new InvalidCSVException("Unknown animal");
-                };
-                String location = Fields[3];
-                int animalCount = Integer.parseInt(Fields[4]);
-                boolean immediateDanger = Boolean.parseBoolean(Fields[5]);
-                String specialRequirements = Fields[6];
-                String[] values = Fields[7].split(":");
-                Reporter reporter = new Reporter(values[0].trim(), Integer.parseInt(values[1].trim()));
-                PriorityLevel priorityLevel = PriorityLevel.valueOf(Fields[8]);
-                IncidentStatus status = IncidentStatus.valueOf(Fields[9]);
-                RescueIncident incident = new RescueIncident(
-                        incidentId, animal, condition, location, animalCount, immediateDanger, specialRequirements, reporter, priorityLevel, status
-                );
-                manager.getIncidents().add(incident);
+                if (fields.length > 11) incident.setRequiredSkills(fields[11]);
+                manager.reportIncident(incident);
+            } catch (RuntimeException e) {
+                throw new InvalidCSVException("Check incident " + fields[0] + ". " + e.getMessage());
+            }
+        }
+        for (RescueTeam team : manager.getRescueTeams()) {
+            int active = manager.activeCount(team);
+            if (active > team.getCurrentWorkLoad()) team.setCurrentWorkload(active);
+            if (team.getCurrentWorkLoad() > 0 && team.getStatus() == TeamStatus.AVAILABLE) {
+                team.setStatus(TeamStatus.ASSIGNED);
             }
         }
     }
+
 
     public List<Equipment> loadEquipments() throws IOException, InvalidCSVException {
         List<Equipment> items = new ArrayList<>();

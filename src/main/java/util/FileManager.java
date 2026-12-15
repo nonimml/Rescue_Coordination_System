@@ -30,21 +30,6 @@ public class FileManager {
         return manager;
     }
 
-    private List<CSVRecord> read(File file) throws IOException {
-        if (!file.exists()) return new ArrayList<>();
-
-        try (CSVParser parser = CSVParser.parse(file, StandardCharsets.UTF_8, CSVFormat.DEFAULT)) {
-            List<CSVRecord> rows = parser.getRecords();
-            if (!rows.isEmpty()) rows.remove(0); // Skip the header
-            return rows;
-        }
-    }
-
-    private boolean yesNo(String value) {
-        return value.trim().equalsIgnoreCase("yes") || Boolean.parseBoolean(value.trim());
-    }
-
-
     public void loadIncidents(IncidentManager manager)throws InvalidCSVException,IOException {
         try(Scanner FileReader = new Scanner(INCIDENTSFILE)){
             if (FileReader.hasNextLine()) {
@@ -86,18 +71,6 @@ public class FileManager {
         }
     }
 
-    public void writeIncident(IncidentManager inc) throws InvalidCSVException,IOException{
-            try (FileWriter incidentWriter = new FileWriter(INCIDENTSFILE)){
-                incidentWriter.write("incidentId,animalType,Animal Condition,location,animalCount,immediateDanger," +
-                        "Special equipments,reporter,Priority level,status\n");
-                List<RescueIncident> rescueIncidents = inc.getIncidents();
-                for (int i = 0; i < rescueIncidents.size(); i++) {
-                    RescueIncident incident = rescueIncidents.get(i);
-                    incidentWriter.write(incident.toString() + "\n");
-                }
-            }
-    }
-
     public List<Equipment> loadEquipments() throws IOException {
         List<Equipment> equipments = new ArrayList<>();
         try (Scanner reader = new Scanner(new FileReader(EQUIPMENTS))) {
@@ -119,22 +92,7 @@ public class FileManager {
         return equipments;
     }
 
-    private void replaceEquipmentFile(List<Equipment> equipments) throws IOException {
-        try (FileWriter writer = new FileWriter(EQUIPMENTS, false)) {
-            writer.write("Id,Name,Animal Category,Type\n");
-
-            for (Equipment item : equipments) {
-                writer.write(String.join(",",
-                        item.getEquipmentId(),
-                        item.getEquipmentName(),
-                        item.getAnimalCategory(),
-                        item.getType()));
-                writer.write("\n");
-            }
-        }
-    }
-
-    public void saveRescueTeams(IncidentManager inc)throws InvalidCSVException, IOException {
+    public void saveData(IncidentManager inc)throws InvalidCSVException, IOException {
 
         try (FileWriter teamWriter = new FileWriter(TEAMSFILE);
              FileWriter equipmentWriter = new FileWriter(EQUIPMENTS)) {
@@ -211,18 +169,5 @@ public class FileManager {
         manager.getRescueTeams().addAll(teams);
         manager.getEquipments().clear();
         manager.getEquipments().addAll(equipments);
-    }
-
-    private List<String> splitTeamValues(String field) {
-        List<String> values = new ArrayList<>();
-
-        for (String part : field.split(";")) {
-            String value = part.trim();
-            if (!value.isEmpty()) {
-                values.add(value);
-            }
-        }
-
-        return values;
     }
 }

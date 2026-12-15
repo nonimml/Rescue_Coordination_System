@@ -65,4 +65,12 @@ public class IncidentManager {
         return id;
     }
 
+    public static List<String> splitValues(String text) {
+        List<String> values = new ArrayList<>();
+        for (String part : text.split("[,;]")) {
+            if (!part.isBlank()) values.add(part.trim());
+        }
+        return values;
+    }
+
 }

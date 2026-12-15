@@ -2,9 +2,9 @@ package model;
 
 public class Reporter {
     private String name;
-    private int mobileNumber;
+    private String mobileNumber;
 
-    public Reporter(String name,int mobileNumber){
+    public Reporter(String name,String mobileNumber){
         this.setMobileNumber(mobileNumber);
         this.setName(name);
     }
@@ -13,11 +13,11 @@ public class Reporter {
         return name;
     }
 
-    public int getMobileNumber() {
+    public String getMobileNumber() {
         return mobileNumber;
     }
 
-    public void setMobileNumber(int mobileNumber) {
+    public void setMobileNumber(String mobileNumber) {
         this.mobileNumber = mobileNumber;
     }
 

@@ -197,6 +197,21 @@ public class FileManager {
         }
     }
 
+    private boolean readDanger(String value) {
+        if ("yes".equalsIgnoreCase(value) || "true".equalsIgnoreCase(value)) return true;
+        if ("no".equalsIgnoreCase(value) || "false".equalsIgnoreCase(value)) return false;
+        throw new IllegalArgumentException("Immediate danger must be Yes or No.");
+    }
+
+    private Reporter readReporter(String details) {
+        int separator = details.lastIndexOf(':');
+        if (separator < 0) throw new IllegalArgumentException("Use name : phone for the reporter.");
+        String name = details.substring(0, separator).trim();
+        String phone = details.substring(separator + 1).trim();
+        return new Reporter(name, phone);
+    }
+
+
 
 
 }

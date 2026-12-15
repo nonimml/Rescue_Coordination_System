@@ -278,7 +278,7 @@ public class Controller {
                 selectTeam.setPromptText("No assignment needed");
                 if (incident != null) {
                         incidentDetails.setText(incident.getIncidentId() + "   •   Animals: " + incident.getAnimalCount()
-                                + "   •   Danger: " + incident.isImmediateDanger() + "   •   High risk: " + incident.isHighRisk()
+                                + "   •   Danger: " + incident.isImmediateDanger()
                                 + "   •   Equipment: " + display(incident.getEquipment())
                                 + "   •   Skills: " + display(incident.getRequiredSkills())
                                 + "   •   Reporter: " + incident.getReporter());

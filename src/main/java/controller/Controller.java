@@ -47,7 +47,7 @@ public class Controller {
         @FXML private TextField reporterNameInput;
         @FXML private TextField reporterContactInput;
         @FXML private TextField teamMembersInput;
-        @FXML private TextField teamAnimalCat;
+        @FXML private ComboBox<String> teamAnimalCat;
         @FXML private TextField teamSkillsInput;
         @FXML private TextField teamEquipmentInput;
         @FXML private ComboBox<TeamStatus> teamStatusInput;
@@ -74,10 +74,15 @@ public class Controller {
 
         @FXML
         public void initialize() {
-                setupTable(incidentTable, "incidentId", "animal", "condition", "location", "score", "level", "status", "teamId");
-                setupTable(teamTable, "teamId", "memberNames", "categories", "skills", "equipmentNames", "status", "load");
-                setupTable(reportTable, "incidentId", "animal", "location", "level", "teamId", "status", "group");
                 if (incidentTable == null) return;
+                setupTable(incidentTable, "incidentId", "animal", "condition",
+                        "location", "score", "level", "status", "teamId");
+
+                setupTable(teamTable, "teamId", "memberNames", "categories",
+                        "skills", "equipmentNames", "status", "load");
+
+                setupTable(reportTable, "incidentId", "animal", "location",
+                        "level", "teamId", "status", "group");
                 priorityFilter.getItems().add("All priorities");
                 for (PriorityLevel level : PriorityLevel.values()) priorityFilter.getItems().add(level.name());
                 incidentStatusFilter.getItems().add("All statuses");
@@ -114,13 +119,14 @@ public class Controller {
                         }
                         return;
                 }
+                teamAnimalCat.getItems().setAll("Bird", "Mammal", "Reptile");
                 teamStatusInput.getItems().setAll(TeamStatus.values());
                 teamStatusInput.setValue(TeamStatus.AVAILABLE);
                 currentWorkload.setText("0");
                 if (team != null) {
                         titleLabel.setText(title + " " + team.getTeamId());
                         teamMembersInput.setText(team.getMemberNames());
-                        teamAnimalCat.setText(team.getCategories());
+                        teamAnimalCat.setValue(team.getCategories());
                         teamSkillsInput.setText(team.getSkills());
                         teamEquipmentInput.setText(team.getEquipmentNames());
                         teamStatusInput.setValue(team.getStatus());
@@ -213,7 +219,10 @@ public class Controller {
                 try {
                         List<String> members = IncidentManager.splitValues(teamMembersInput.getText());
                         List<String> skills = IncidentManager.splitValues(teamSkillsInput.getText());
-                        List<String> categories = IncidentManager.splitValues(teamAnimalCat.getText());
+                        if (teamAnimalCat.getValue() == null) {
+                                throw new InvalidTeamException("Select an animal category.");
+                        }
+                        List<String> categories = IncidentManager.splitValues(teamAnimalCat.getValue());
                         if (members.isEmpty() || categories.isEmpty()) {
                                 throw new InvalidTeamException("Enter team members and animal categories.");
                         }

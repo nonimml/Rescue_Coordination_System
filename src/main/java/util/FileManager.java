@@ -17,13 +17,16 @@ import java.util.List;
 import java.util.Scanner;
 
 public class FileManager {
-    private File INCIDENTSFILE = new File("data/incidents.csv");
-    private File TEAMSFILE = new File("data/teams.csv");
-    private File REPORTSFILE = new File("data/reports.csv");
-    private File EQUIPMENTS = new File("data/equipments.csv");
 
-    public IncidentManager loadStartupData() throws IOException {
-        Files.createDirectories(INCIDENTSFILE.getParentFile().toPath());
+    private final Path data = Path.of("data");
+    private final Path INCIDENTSFILE = data.resolve("incidents.csv");
+    private final Path TEAMSFILE = data.resolve("teams.csv");
+    private final Path REPORTSFILE = data.resolve("equipments.csv");
+    private final Path EQUIPMENTS = data.resolve("reports.csv");
+
+
+    public IncidentManager loadStartupData() throws IOException, InvalidCSVException {
+        Files.createDirectories(data);
         IncidentManager manager = new IncidentManager();
         manager.getEquipments().addAll(loadEquipments());
         loadTeams(manager);
@@ -31,6 +34,7 @@ public class FileManager {
         PriorityCalculator.calculateAll(manager.getIncidents());
         return manager;
     }
+
 
     public void loadIncidents(IncidentManager manager)throws InvalidCSVException,IOException {
         try(Scanner FileReader = new Scanner(INCIDENTSFILE)){
@@ -108,58 +112,25 @@ public class FileManager {
     }
 
     public void loadTeams(IncidentManager manager) throws IOException, InvalidCSVException {
-        List<RescueTeam> teams = new ArrayList<>();
-        List<Equipment> equipments = new ArrayList<>();
+        for (String[] fields : readRows(TEAMSFILE, 7, 8)) {
+            try {
+                List<String> members = IncidentManager.splitValues(fields[1]);
+                List<String> skills = IncidentManager.splitValues(fields[3]);
+                List<Equipment> items = manager.equipmentFor(fields[4], fields[2], fields[3]);
+                TeamStatus status = TeamStatus.valueOf(fields[5]);
+                int capacity = Integer.parseInt(fields[6]);
+                int workload = 0;
+                if (fields.length == 8) workload = Integer.parseInt(fields[7]);
 
-        try (Scanner reader = new Scanner(new FileReader(TEAMSFILE))) {
-            if (!reader.hasNextLine()) {
-                throw new InvalidCSVException("teams.csv is missing its header.");
+                RescueTeam team = new RescueTeam(fields[0], members, fields[2], skills,
+                        items, status, capacity, workload);
+                manager.loadTeam(team);
+            } catch (RuntimeException e) {
+                throw new InvalidCSVException("Check team " + fields[0] + ". " + e.getMessage());
             }
-            reader.nextLine(); // Skip the header
-
-            int lineNumber = 1;
-            while (reader.hasNextLine()) {
-                String row = reader.nextLine();
-                lineNumber++;
-                if (row.isBlank()) continue;
-
-                String[] fields = row.split(",", -1);
-                if (fields.length != 8) {
-                    throw new InvalidCSVException("Expected 7 columns at line " + lineNumber);
-                }
-
-                String teamId = fields[0].trim();
-                List<String> members = splitTeamValues(fields[1]);
-                String animalCategory = fields[2].trim();
-                List<String> skills = splitTeamValues(fields[3]);
-                String equipmentType = String.join("; ", skills);
-
-                List<Equipment> teamEquipment = new ArrayList<>();
-                for (String name : splitTeamValues(fields[4])) {
-                    String equipmentId = manager.generateID(equipments);
-                    Equipment item = new Equipment(equipmentId, name, animalCategory, equipmentType);
-                    teamEquipment.add(item);
-                    equipments.add(item);
-                }
-
-                try {
-                    TeamStatus status = TeamStatus.valueOf(fields[5].trim());
-                    int maxincidents = Integer.parseInt(fields[6].trim());
-                    int workload = Integer.parseInt(fields[7].trim());
-                    teams.add(new RescueTeam(teamId, members, animalCategory,
-                            skills, teamEquipment, status,maxincidents,workload));
-                } catch (IllegalArgumentException e) {
-                    throw new InvalidCSVException("Invalid status or workload at line " + lineNumber);
-                }
-            }
-
         }
-        replaceEquipmentFile(equipments);
-        manager.getRescueTeams().clear();
-        manager.getRescueTeams().addAll(teams);
-        manager.getEquipments().clear();
-        manager.getEquipments().addAll(equipments);
     }
+
 
     private List<String[]> readRows(Path file, int min, int max) throws IOException, InvalidCSVException {
         List<String[]> rows = new ArrayList<>();

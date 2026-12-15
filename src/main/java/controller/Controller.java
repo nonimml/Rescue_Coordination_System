@@ -427,22 +427,14 @@ public class Controller {
         private void loadReports() {
                 try {
                         reports = fileManager.loadReports();
-                        reportFilter.getItems().clear();
-                        for (RescueReport row : reports) {
-                                if (!reportFilter.getItems().contains(row.getGenerated())) {
-                                        reportFilter.getItems().add(row.getGenerated());
-                                }
-                        }
                         reportStatusFilter.getSelectionModel().selectFirst();
-                        reportFilter.getSelectionModel().selectFirst();
-                        displayReports();
                 } catch (Exception e) {
                         reports.clear();
-                        reportFilter.getItems().clear();
-                        displayReports();
                         message.setText("Cannot load reports. " + e.getMessage());
                 }
+                displayReports();
         }
+
 
         @FXML
         private void displayReports() {

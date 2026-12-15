@@ -6,7 +6,7 @@ import model.RescueIncident;
 
 import java.util.List;
 
-public class PriorityCalculator {
+public class PriorityCalculator implements Runnable {
     private final List<RescueIncident> incidents;
     private final int startIndex;
     private RuntimeException error;

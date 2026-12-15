@@ -73,26 +73,16 @@ public class FileManager {
         }
     }
 
-    public List<Equipment> loadEquipments() throws IOException {
-        List<Equipment> equipments = new ArrayList<>();
-        try (Scanner reader = new Scanner(new FileReader(EQUIPMENTS))) {
-            if (reader.hasNextLine()) {
-                reader.nextLine();
-            }
-            while (reader.hasNextLine()) {
-                String row = reader.nextLine();
-                if (row.isBlank()) continue;
-                String[] fields = row.split(",", -1);
-                if (fields.length != 4) {
-                    throw new IOException();
-                }
-                equipments.add(new Equipment(
-                        fields[0].trim(), fields[1].trim(), fields[2].trim(), fields[3].trim()
-                ));
-            }
+    public List<Equipment> loadEquipments() throws IOException, InvalidCSVException {
+        List<Equipment> items = new ArrayList<>();
+        for (String[] fields : readRows(EQUIPMENTS, 3, 4)) {
+            String type = "";
+            if (fields.length == 4) type = fields[3];
+            items.add(new Equipment(fields[0], fields[1], fields[2], type));
         }
-        return equipments;
+        return items;
     }
+
 
     public void saveData(IncidentManager inc)throws InvalidCSVException, IOException {
 
@@ -235,6 +225,7 @@ public class FileManager {
             Files.deleteIfExists(temp);
         }
     }
+
 
 
 }

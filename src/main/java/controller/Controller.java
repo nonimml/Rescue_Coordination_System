@@ -77,7 +77,7 @@ public class Controller {
                 setupTable(incidentTable, "incidentId", "animal", "condition", "location", "score", "level", "status", "teamId");
                 setupTable(teamTable, "teamId", "memberNames", "categories", "skills", "equipmentNames", "status", "load");
                 setupTable(reportTable, "incidentId", "animal", "location", "level", "teamId", "status", "group");
-
+                if (incidentTable == null) return;
                 priorityFilter.getItems().add("All priorities");
                 for (PriorityLevel level : PriorityLevel.values()) priorityFilter.getItems().add(level.name());
                 incidentStatusFilter.getItems().add("All statuses");
@@ -257,18 +257,14 @@ public class Controller {
                 return result != null;
         }
 
-        private Integer readInt(String value){
+        private int readInt(TextField input, String label) {
                 try {
-                        int Number = Integer.parseInt(value);
-                        if(!(Number < 0)){
-                                return Number;
-                        }
-                        System.out.println("Enter Number");
-                } catch (Exception e) {
-                        System.out.println("Enter a numerical value not a String");
+                        return Integer.parseInt(input.getText().trim());
+                } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Enter a whole number for " + label + ".");
                 }
-                return 0;
         }
+
 
         private void showSuitableTeams() {
                 RescueIncident incident = incidentTable.getSelectionModel().getSelectedItem();

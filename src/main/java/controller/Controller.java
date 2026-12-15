@@ -61,12 +61,11 @@ public class Controller {
         @FXML private Label incidentDetails;
         @FXML private TableView<RescueIncident> incidentTable;
         @FXML private TableView<RescueTeam> teamTable;
-        @FXML private TableView<RescueIncident> reportTable;
+        @FXML private TableView<RescueReport> reportTable;
         @FXML private TextField incidentSearch;
         @FXML private ComboBox<String> priorityFilter;
         @FXML private ComboBox<String> incidentStatusFilter;
         @FXML private ComboBox<String> teamFilter;
-        @FXML private ComboBox<String> reportFilter;
         @FXML private ComboBox<String> reportStatusFilter;
         @FXML private ComboBox<RescueTeam> selectTeam;
         @FXML private ComboBox<IncidentStatus> incidentStatus;
